@@ -1643,24 +1643,71 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 </button>
               </div>
             </div>
-          ) : tool.id === 'case-converter' ? (
+          ) : (tool.id === 'case-converter' || tool.id === 'word-counter') ? (
             <div className="w-full rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-10 flex flex-col items-center text-center">
               <div className="w-12 h-12 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center mb-4">
                 <Type className="w-6 h-6" />
               </div>
 
               <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mb-2">
-                Convert Text Case Instantly
+                {tool.id === 'word-counter' ? 'Word & Character Counter Studio' : 'Convert Text Case Instantly'}
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mb-6 max-w-md">
-                Paste or type any content below and click a case style to transform your text instantly.
+                {tool.id === 'word-counter'
+                  ? 'Type or paste your text below for live real-time analysis of words, characters, sentences, paragraphs, and reading time.'
+                  : 'Paste or type any content below and click a case style to transform your text instantly.'}
               </p>
+
+              {/* Word Counter Featured Metrics (Cards) */}
+              {tool.id === 'word-counter' && (
+                <div className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-left">
+                    <div className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">Words</div>
+                    <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+                      {caseText.trim() ? caseText.trim().split(/\s+/).length : 0}
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-left">
+                    <div className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">Characters</div>
+                    <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+                      {caseText.length}
+                    </div>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">
+                      {caseText.replace(/\s+/g, '').length} without spaces
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-left">
+                    <div className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">Sentences</div>
+                    <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+                      {caseText.trim() ? (caseText.match(/[.!?]+(?:\s|$)/g) || []).length || 1 : 0}
+                    </div>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">
+                      {caseText.trim() ? caseText.trim().split(/\n\s*\n/).length : 0} paragraphs
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-left">
+                    <div className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">Reading Time</div>
+                    <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+                      {(() => {
+                        const words = caseText.trim() ? caseText.trim().split(/\s+/).length : 0;
+                        const seconds = Math.round((words / 220) * 60);
+                        if (seconds < 60) return `${seconds}s`;
+                        const mins = Math.ceil(seconds / 60);
+                        return `~${mins}m`;
+                      })()}
+                    </div>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">
+                      at 220 wpm avg
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Text Area Card with Toolbar */}
               <div className="w-full max-w-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 mb-4 text-left">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-neutral-200 dark:border-neutral-800">
                   <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-                    Text Input Studio
+                    {tool.id === 'word-counter' ? 'Live Text Input' : 'Text Input Studio'}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -1685,7 +1732,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
                 <textarea
                   id="case-converter-input"
-                  aria-label="Text content for case conversion"
+                  aria-label={tool.id === 'word-counter' ? 'Text to analyze for words and characters' : 'Text content for case conversion'}
                   rows={8}
                   value={caseText}
                   onChange={(e) => setCaseText(e.target.value)}
@@ -1713,7 +1760,8 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 </div>
               </div>
 
-              {/* Case Conversion Preset Buttons Grid */}
+              {/* Case Conversion Preset Buttons Grid (Only for Case Converter) */}
+              {tool.id === 'case-converter' && (
               <div className="w-full max-w-2xl mb-6">
                 <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-2 text-left">
                   Target Casing Style:
@@ -1748,22 +1796,23 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyCaseText}
-                  aria-label="Copy converted text to clipboard"
+                  aria-label="Copy text to clipboard"
                   className="h-11 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-2"
                 >
                   {copiedCaseText ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  {copiedCaseText ? 'Copied to Clipboard' : 'Copy Converted Text'}
+                  {copiedCaseText ? 'Copied to Clipboard' : 'Copy Text'}
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadCaseText}
-                  aria-label="Download converted text as file"
+                  aria-label="Download text as file"
                   className="h-11 px-5 rounded-xl bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-2 border border-neutral-200 dark:border-neutral-700"
                 >
                   <Download className="w-4 h-4" />
