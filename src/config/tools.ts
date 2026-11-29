@@ -487,10 +487,11 @@ export const STARTER_TOOLS: ToolConfig[] = [
       { title: 'Download Video', description: 'Save your compressed video ready for instant sharing.' }
     ],
     faqs: [
-      { question: 'Is this a free alternative to iLovePDF for video compression?', answer: 'Yes! While iLovePDF specializes in documents and does not compress videos, iLoveTools lets you compress large MP4, WebM, and MOV videos with zero daily file limits and 100% private in-browser encoding.' },
+      { question: 'Is this a free alternative to iLovePDF for video compression?', answer: 'Yes! While iLovePDF specializes in documents and does not compress videos, iLoveTools lets you compress large MP4, WebM, and MOV videos with zero artificial cloud limits and 100% private in-browser encoding.' },
       { question: 'Will the compressed video have a watermark?', answer: 'Never. iLoveTools produces clean, watermark-free videos on every export.' },
       { question: 'Can I compress videos to fit under Discord 25MB or email limits?', answer: 'Yes! The compressor optimizes bitrate to dramatically cut file sizes so clips fit easily into Discord, Slack, and email attachments.' },
-      { question: 'Does iLoveTools upload my private videos to a cloud server?', answer: 'No. Video streams are decoded and re-encoded locally inside your browser using client-side WebAssembly.' }
+      { question: 'Does iLoveTools upload my private videos to a cloud server?', answer: 'No. Video streams are decoded and re-encoded locally inside your browser using browser-native WebCodecs and Mediabunny with hardware acceleration where supported. Zero bytes ever leave your device.' },
+      { question: 'Is there a file size limit for video compression?', answer: 'There are no artificial cloud upload caps. Because compression executes locally on your device, processing capability is governed strictly by your device RAM and browser hardware capabilities.' }
     ],
     editorial: {
       heading: 'Compress Large Videos for Easy Discord, Slack, and Email Sharing',
