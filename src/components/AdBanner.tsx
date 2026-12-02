@@ -9,23 +9,32 @@ interface AdBannerProps {
   slotId?: string;
 }
 
+const DEFAULT_AD_SLOTS: Record<AdBannerProps['placement'], string> = {
+  'top-leaderboard': '1843509097',
+  'sidebar-left': '8373917560',
+  'sidebar-right': '6101696183',
+  'in-content': '4788614510',
+  'sticky-footer': '5858153601',
+};
+
 export default function AdBanner({ placement, className = '', slotId }: AdBannerProps) {
   const [isDismissed, setIsDismissed] = useState(false);
   const insRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef<boolean>(false);
 
   const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-1992103509447219';
+  const resolvedSlotId = slotId || DEFAULT_AD_SLOTS[placement];
   const showPlaceholders =
     process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDERS === 'true' ||
     process.env.NODE_ENV === 'development';
 
   // Strict check: An AdSense slot ID must be a non-empty numeric string
   const isValidSlot = Boolean(
-    slotId &&
-    typeof slotId === 'string' &&
-    slotId.trim() !== '' &&
-    slotId !== 'auto' &&
-    /^\d+$/.test(slotId.trim())
+    resolvedSlotId &&
+    typeof resolvedSlotId === 'string' &&
+    resolvedSlotId.trim() !== '' &&
+    resolvedSlotId !== 'auto' &&
+    /^\d+$/.test(resolvedSlotId.trim())
   );
 
   useEffect(() => {
@@ -101,7 +110,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
             className="adsbygoogle"
             style={{ display: 'block' }}
             data-ad-client={adsenseClientId}
-            data-ad-slot={slotId}
+            data-ad-slot={resolvedSlotId}
             data-ad-format="horizontal"
             data-full-width-responsive="true"
           />
@@ -123,7 +132,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
             className="adsbygoogle"
             style={{ display: 'inline-block', width: '160px', height: '600px' }}
             data-ad-client={adsenseClientId}
-            data-ad-slot={slotId}
+            data-ad-slot={resolvedSlotId}
           />
         </aside>
       );
@@ -143,7 +152,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
             className="adsbygoogle"
             style={{ display: 'block' }}
             data-ad-client={adsenseClientId}
-            data-ad-slot={slotId}
+            data-ad-slot={resolvedSlotId}
             data-ad-format="rectangle,horizontal"
             data-full-width-responsive="true"
           />
@@ -164,7 +173,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
                 className="adsbygoogle"
                 style={{ display: 'inline-block', width: '728px', height: '50px' }}
                 data-ad-client={adsenseClientId}
-                data-ad-slot={slotId}
+                data-ad-slot={resolvedSlotId}
               />
             </div>
             <button
