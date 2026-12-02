@@ -159,8 +159,8 @@ const manifest = {
   manifest_version: 3,
   name: "iLoveTools — 100% Private In-Browser File Utilities",
   short_name: "iLoveTools",
-  version: "1.0.0",
-  description: "28+ free in-browser file utilities: Merge & compress PDFs, convert images (JPG, PNG, WebP, HEIC), resize photos, and more with zero server uploads.",
+  version: "1.1.0",
+  description: `${toolList.length} free in-browser file utilities: Merge & compress PDFs, convert images (JPG, PNG, WebP, HEIC), resize photos, compress videos, and more with zero server uploads.`,
   icons: {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -266,7 +266,7 @@ const popupHtml = `<!DOCTYPE html>
       <circle cx="11" cy="11" r="8"></circle>
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
-    <input type="text" id="searchInput" placeholder="Search 28+ in-browser tools..." autocomplete="off">
+    <input type="text" id="searchInput" placeholder="Search ${toolList.length} in-browser tools..." autocomplete="off">
   </div>
 
   <div class="category-tabs" id="categoryTabs">

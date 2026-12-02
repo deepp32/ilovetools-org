@@ -108,8 +108,8 @@ const TOOLS = [
   {
     "id": "crop-video",
     "slug": "crop-video",
-    "title": "Video Crop & Pixel Resizer",
-    "desc": "Crop, reposition, and resize videos to exact aspect ratios for YouTube, Reels, and TikTok.",
+    "title": "Crop Video Without Watermark",
+    "desc": "Crop, reposition, and resize videos to exact aspect ratios without watermarks for YouTube, Reels, and TikTok.",
     "category": "edit"
   },
   {
@@ -208,6 +208,20 @@ const TOOLS = [
     "slug": "add-page-numbers-to-pdf",
     "title": "Add Page Numbers to PDF",
     "desc": "Stamp customizable page numbers on every page of your PDF with zero server upload.",
+    "category": "pdf"
+  },
+  {
+    "id": "resize-pdf-to-a4",
+    "slug": "resize-pdf-to-a4",
+    "title": "Resize PDF to A4 Online",
+    "desc": "Scale, fit, and resize PDF pages to standard A4 paper dimensions (210 × 297 mm) for seamless printing.",
+    "category": "pdf"
+  },
+  {
+    "id": "pdf-to-zip",
+    "slug": "pdf-to-zip",
+    "title": "Convert PDF to ZIP Free Online",
+    "desc": "Extract and package individual PDF pages into a single organized, downloadable .zip archive.",
     "category": "pdf"
   }
 ];

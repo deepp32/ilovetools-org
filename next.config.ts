@@ -49,12 +49,22 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Public images, icons, and metadata files: 1 year immutable cache
-        source: "/:path*.(svg|png|jpg|jpeg|webp|ico|txt)",
+        // Public images and icons: 1 year immutable cache
+        source: "/:path*.(svg|png|jpg|jpeg|webp|ico)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Metadata text files (robots.txt, ads.txt, llms.txt): 1 hour cache so updates propagate fast
+        source: "/:path*.txt",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
           },
         ],
       },

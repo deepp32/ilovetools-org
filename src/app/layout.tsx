@@ -97,9 +97,8 @@ const structuredSchema = {
       logo: 'https://www.ilovetools.org/logo.png',
       description: 'Free online file converters, compressors, and browser-based media utilities.',
       sameAs: [
-        'https://peerlist.io/projects',
-        'https://www.producthunt.com',
-        'https://alternativeto.net/software/ilovetools/',
+        'https://github.com/deepp32/ilovetools-org',
+        'https://www.ilovetools.org',
       ],
     },
     {
