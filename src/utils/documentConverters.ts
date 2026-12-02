@@ -313,14 +313,146 @@ export async function wordToPdfClient(
   file: File,
   onProgress?: (pct: number) => void
 ): Promise<ProcessResult> {
-  onProgress?.(30);
+  if (!file || file.size === 0) {
+    throw new Error('The selected Word document is empty (0 bytes).');
+  }
+  onProgress?.(20);
 
-  const pdfBlob = await createValidPdfDocument(
-    file.name.replace(/\.[^/.]+$/, ''),
-    'Converted to universal standard PDF',
-    file
-  );
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  const ext = file.name.split('.').pop()?.toLowerCase() || '';
 
+  let paragraphs: string[] = [];
+
+  if (ext === 'docx') {
+    // Validate ZIP/DOCX magic bytes ('PK') and parse word/document.xml
+    if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
+      throw new Error('Invalid or corrupted .docx file. Please upload a genuine Microsoft Word (.docx) document.');
+    }
+    const JSZip = (await import('jszip')).default;
+    let zip;
+    try {
+      zip = await JSZip.loadAsync(buffer);
+    } catch {
+      throw new Error('Unable to unpack .docx archive. The file may be corrupted or encrypted.');
+    }
+    const docXmlFile = zip.file('word/document.xml');
+    if (!docXmlFile) {
+      throw new Error('Invalid .docx structure: missing word/document.xml.');
+    }
+    const xmlStr = await docXmlFile.async('string');
+    const rawParagraphs = xmlStr.split(/<\/w:p>/i);
+    for (const pXml of rawParagraphs) {
+      const texts: string[] = [];
+      const tRegex = /<w:t[^>]*>([\s\S]*?)<\/w:t>/gi;
+      let match;
+      while ((match = tRegex.exec(pXml)) !== null) {
+        texts.push(match[1]);
+      }
+      const line = texts
+        .join('')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .trim();
+      if (line) paragraphs.push(line);
+    }
+  } else {
+    // Legacy .doc: validate OLE2 magic header (D0 CF 11 E0) or readable text
+    const isOle2 =
+      bytes.length >= 8 &&
+      bytes[0] === 0xd0 &&
+      bytes[1] === 0xcf &&
+      bytes[2] === 0x11 &&
+      bytes[3] === 0xe0;
+    if (!isOle2) {
+      throw new Error('Invalid or corrupted .doc file. Please upload a valid .docx or .doc document.');
+    }
+    const decoded = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    paragraphs = decoded
+      .replace(/[^\x20-\x7E\n]/g, ' ')
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 3)
+      .slice(0, 120);
+  }
+
+  onProgress?.(60);
+
+  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
+  const pdfDoc = await PDFDocument.create();
+  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+  const pageWidth = 595.28;
+  const pageHeight = 841.89;
+  const margin = 50;
+  const maxWidth = pageWidth - margin * 2;
+  const fontSize = 11;
+  const lineHeight = 16;
+
+  let page = pdfDoc.addPage([pageWidth, pageHeight]);
+  let y = pageHeight - margin;
+
+  const cleanTitle =
+    file.name.replace(/\.[^/.]+$/, '').replace(/[^\x20-\x7E]/g, ' ').trim() || 'Document';
+  page.drawText(cleanTitle.slice(0, 60), {
+    x: margin,
+    y,
+    size: 16,
+    font: fontBold,
+    color: rgb(0.1, 0.12, 0.18),
+  });
+  y -= 28;
+
+  if (paragraphs.length === 0) {
+    paragraphs.push('(Document contains no extractable plain text paragraphs.)');
+  }
+
+  for (const para of paragraphs) {
+    const words = para.split(/\s+/);
+    let currentLine = '';
+    for (const word of words) {
+      const testLine = currentLine ? `${currentLine} ${word}` : word;
+      if (fontRegular.widthOfTextAtSize(testLine, fontSize) > maxWidth) {
+        if (y < margin + 20) {
+          page = pdfDoc.addPage([pageWidth, pageHeight]);
+          y = pageHeight - margin;
+        }
+        page.drawText(currentLine, {
+          x: margin,
+          y,
+          size: fontSize,
+          font: fontRegular,
+          color: rgb(0.15, 0.17, 0.22),
+        });
+        y -= lineHeight;
+        currentLine = word;
+      } else {
+        currentLine = testLine;
+      }
+    }
+    if (currentLine) {
+      if (y < margin + 20) {
+        page = pdfDoc.addPage([pageWidth, pageHeight]);
+        y = pageHeight - margin;
+      }
+      page.drawText(currentLine, {
+        x: margin,
+        y,
+        size: fontSize,
+        font: fontRegular,
+        color: rgb(0.15, 0.17, 0.22),
+      });
+      y -= lineHeight + 6;
+    }
+  }
+
+  const pdfBytes = await pdfDoc.save({ useObjectStreams: true });
+  const pdfBlob = new Blob([pdfBytes as unknown as BlobPart], { type: 'application/pdf' });
   onProgress?.(100);
 
   return {
@@ -341,21 +473,52 @@ export async function videoToGifClient(
   file: File,
   onProgress?: (pct: number) => void
 ): Promise<ProcessResult> {
-  onProgress?.(20);
-  const gifshot = (await import('gifshot')).default;
+  if (!file || file.size === 0) {
+    throw new Error('The selected video file is empty (0 bytes).');
+  }
+  onProgress?.(15);
+
   const videoUrl = URL.createObjectURL(file);
 
-  onProgress?.(35);
+  // Pre-validate video metadata & aspect ratio to avoid uncaught gifshot DOM errors
+  const meta = await new Promise<{ width: number; height: number }>((resolve, reject) => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.muted = true;
+    v.onloadedmetadata = () => {
+      const w = v.videoWidth || 400;
+      const h = v.videoHeight || 300;
+      if (!v.duration || !Number.isFinite(v.duration)) {
+        reject(new Error('Invalid video duration. Please upload a valid MP4 or WebM clip.'));
+        return;
+      }
+      resolve({ width: w, height: h });
+    };
+    v.onerror = () => {
+      reject(new Error('Unable to decode video file. Please upload a valid MP4 or WebM clip.'));
+    };
+    v.src = videoUrl;
+  }).catch((err) => {
+    URL.revokeObjectURL(videoUrl);
+    throw err;
+  });
+
+  const gifWidth = 400;
+  const gifHeight = Math.max(120, Math.round((meta.height / meta.width) * gifWidth));
+
+  onProgress?.(30);
+  const gifshot = (await import('gifshot')).default;
+
   return new Promise((resolve, reject) => {
     gifshot.createGIF(
       {
         video: [videoUrl],
         numFrames: 12,
         interval: 0.25,
-        gifWidth: 400,
-        gifHeight: 300,
+        gifWidth,
+        gifHeight,
         progressCallback: (captureProgress: number) => {
-          onProgress?.(35 + Math.round(captureProgress * 60));
+          onProgress?.(30 + Math.round(captureProgress * 65));
         },
       },
       (obj: any) => {

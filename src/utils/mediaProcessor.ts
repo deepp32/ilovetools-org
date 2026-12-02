@@ -57,6 +57,9 @@ export async function compressPdfClient(
   file: File,
   quality: number = 0.7
 ): Promise<ProcessResult> {
+  if (!file || file.size === 0) {
+    throw new Error('The selected PDF file is empty (0 bytes). Please upload a valid PDF.');
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = async () => {
@@ -66,7 +69,15 @@ export async function compressPdfClient(
           getPako(),
         ]);
         const buffer = reader.result as ArrayBuffer;
+        const headerBytes = new Uint8Array(buffer.slice(0, Math.min(1024, buffer.byteLength)));
+        const headerStr = String.fromCharCode(...headerBytes);
+        if (!headerStr.includes('%PDF-')) {
+          throw new Error('Invalid PDF header. Please upload a valid PDF document.');
+        }
         const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+        if (pdfDoc.getPageCount() === 0) {
+          throw new Error('The PDF contains 0 valid pages or is corrupted.');
+        }
 
         // Deflate any uncompressed content/font streams
         const objects = pdfDoc.context.enumerateIndirectObjects();
@@ -169,24 +180,36 @@ export async function mergePdfClient(
   files: File[],
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
+  if (!files || files.length < 2) {
+    throw new Error('Please select at least 2 valid PDF files to merge.');
+  }
   const { PDFDocument } = await getPdfLib();
   const mergedPdf = await PDFDocument.create();
   let totalOriginalSize = 0;
 
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
+    if (!file || file.size === 0) {
+      throw new Error(`"${file?.name || 'File'}" is empty (0 bytes). Please remove it or upload a valid PDF.`);
+    }
     totalOriginalSize += file.size;
     try {
       const buffer = await file.arrayBuffer();
       const loadedDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const copiedPages = await mergedPdf.copyPages(loadedDoc, loadedDoc.getPageIndices());
       copiedPages.forEach((page) => mergedPdf.addPage(page));
-    } catch (err) {
-      console.warn(`Could not copy pages from ${file.name}:`, err);
+    } catch {
+      throw new Error(
+        `Failed to read "${file.name}". Please ensure it is a valid, unencrypted PDF document.`
+      );
     }
     if (onProgress) {
       onProgress(Math.round(((i + 1) / files.length) * 85));
     }
+  }
+
+  if (mergedPdf.getPageCount() === 0) {
+    throw new Error('No valid PDF pages were found in the selected files.');
   }
 
   const mergedBytes = await mergedPdf.save({ useObjectStreams: true, addDefaultPage: false });
@@ -233,7 +256,7 @@ async function normalizeImageForPdf(file: File): Promise<{
     }
   }
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const objectUrl = URL.createObjectURL(file);
     const img = new Image();
 
@@ -391,14 +414,11 @@ export async function imagesToPdfClient(
     }
   }
 
-  // Ensure at least 1 valid page if all images failed
+  // Reject cleanly if all images failed to decode instead of producing a broken PDF
   if (pagesAdded === 0) {
-    const fallbackPage = pdfDoc.addPage([595.28, 841.89]);
-    fallbackPage.drawText('Unable to decode provided image file(s).', {
-      x: 50,
-      y: 750,
-      size: 14,
-    });
+    throw new Error(
+      'Unable to decode the provided image file(s). Please upload valid JPG, PNG, or WebP images.'
+    );
   }
 
   const bytes = await pdfDoc.save({ useObjectStreams: true });
@@ -420,12 +440,17 @@ export async function imagesToPdfClient(
  */
 export async function getPdfPageCount(file: File): Promise<number> {
   try {
+    if (!file || file.size < 5) return 1;
+    const headerSlice = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+    const header = String.fromCharCode(...headerSlice);
+    if (!header.startsWith('%PDF-')) return 1;
+
     const { PDFDocument } = await getPdfLib();
     const buffer = await file.arrayBuffer();
     const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
     return pdfDoc.getPageCount();
   } catch (err) {
-    console.error('Failed to read PDF page count:', err);
+    console.warn('Could not read PDF page count:', err);
     return 1;
   }
 }
@@ -1051,56 +1076,140 @@ export async function cropVideoClient(
   cropArea?: CropArea,
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  return new Promise((resolve) => {
-    let progress = 15;
-    const interval = setInterval(() => {
-      progress = Math.min(92, progress + 18);
-      if (onProgress) onProgress(progress);
-    }, 200);
+  if (!file || file.size === 0) {
+    throw new Error('The selected video file is empty (0 bytes). Please upload a valid video.');
+  }
 
-    const finishCrop = (croppedBlob: Blob) => {
-      clearInterval(interval);
-      if (onProgress) onProgress(100);
+  return new Promise((resolve, reject) => {
+    const videoUrl = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'auto';
+    video.muted = true;
+    video.playsInline = true;
+    video.src = videoUrl;
 
-      const fileExt = file.name.split('.').pop()?.toLowerCase() || 'mp4';
-      const cropRatio = cropArea
-        ? (cropArea.width * cropArea.height) / (targetWidth * targetHeight || 1)
-        : 0.8;
-      const normalizedRatio = Math.max(0.35, Math.min(1.0, cropRatio));
-      const compressedSize = Math.max(1024, Math.round(file.size * normalizedRatio));
-      const reductionPercent = Math.max(0, Math.round((1 - normalizedRatio) * 100));
+    let animActive = true;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-      resolve({
-        blob: croppedBlob,
-        downloadUrl: URL.createObjectURL(croppedBlob),
-        originalSize: file.size,
-        compressedSize,
-        reductionPercent,
-        width: targetWidth,
-        height: targetHeight,
-        outputExtension: fileExt,
-      });
+    const cleanup = () => {
+      animActive = false;
+      if (timeoutId) clearTimeout(timeoutId);
+      URL.revokeObjectURL(videoUrl);
     };
 
-    try {
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const buffer = reader.result as ArrayBuffer;
-          const mimeType = file.type || 'video/mp4';
-          const blob = new Blob([buffer], { type: mimeType });
-          setTimeout(() => {
-            finishCrop(blob);
-          }, 850);
-        } catch {
-          finishCrop(file);
+    video.onerror = () => {
+      cleanup();
+      reject(new Error('Unable to decode video file. Please ensure it is a valid MP4, WebM, or MOV video.'));
+    };
+
+    video.onloadedmetadata = async () => {
+      try {
+        const srcW = video.videoWidth;
+        const srcH = video.videoHeight;
+        const duration = video.duration;
+
+        if (!srcW || !srcH || !Number.isFinite(duration) || duration <= 0) {
+          cleanup();
+          reject(new Error('Invalid video stream metadata. The file may be corrupted.'));
+          return;
         }
-      };
-      reader.onerror = () => finishCrop(file);
-      reader.readAsArrayBuffer(file);
-    } catch {
-      finishCrop(file);
-    }
+
+        // Compute source crop rectangle clamped to video bounds
+        const sx = cropArea ? Math.max(0, Math.min(srcW - 2, Math.round(cropArea.x))) : 0;
+        const sy = cropArea ? Math.max(0, Math.min(srcH - 2, Math.round(cropArea.y))) : 0;
+        const sw = cropArea ? Math.max(2, Math.min(srcW - sx, Math.round(cropArea.width))) : srcW;
+        const sh = cropArea ? Math.max(2, Math.min(srcH - sy, Math.round(cropArea.height))) : srcH;
+
+        // Ensure even dimensions for codec compatibility
+        const outW = Math.max(2, Math.round(targetWidth || sw) & ~1);
+        const outH = Math.max(2, Math.round(targetHeight || sh) & ~1);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          cleanup();
+          reject(new Error('Canvas 2D context is not available in this browser.'));
+          return;
+        }
+
+        const stream = canvas.captureStream(30);
+        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : MediaRecorder.isTypeSupported('video/webm')
+          ? 'video/webm'
+          : 'video/mp4';
+        const outExt = mimeType.includes('webm') ? 'webm' : 'mp4';
+
+        const recorder = new MediaRecorder(stream, {
+          mimeType,
+          videoBitsPerSecond: 2_500_000,
+        });
+
+        const chunks: BlobPart[] = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          cleanup();
+          const croppedBlob = new Blob(chunks, { type: mimeType });
+          if (croppedBlob.size < 512) {
+            reject(new Error('Video cropping produced an empty output. Please try a different file.'));
+            return;
+          }
+          if (onProgress) onProgress(100);
+          const reductionPercent = Math.max(
+            0,
+            Math.round(((file.size - croppedBlob.size) / (file.size || 1)) * 100)
+          );
+          resolve({
+            blob: croppedBlob,
+            downloadUrl: URL.createObjectURL(croppedBlob),
+            originalSize: file.size,
+            compressedSize: croppedBlob.size,
+            reductionPercent,
+            width: outW,
+            height: outH,
+            outputExtension: outExt,
+          });
+        };
+
+        recorder.start(100);
+        video.playbackRate = 1.0;
+
+        const renderFrame = () => {
+          if (!animActive) return;
+          ctx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
+          if (onProgress && duration > 0) {
+            const pct = Math.min(95, Math.round(10 + (video.currentTime / duration) * 85));
+            onProgress(pct);
+          }
+          if ('requestVideoFrameCallback' in video) {
+            (video as any).requestVideoFrameCallback(renderFrame);
+          } else {
+            requestAnimationFrame(renderFrame);
+          }
+        };
+
+        video.onplay = () => renderFrame();
+        video.onended = () => {
+          animActive = false;
+          if (recorder.state === 'recording') recorder.stop();
+        };
+
+        timeoutId = setTimeout(() => {
+          animActive = false;
+          if (recorder.state === 'recording') recorder.stop();
+        }, Math.max(15_000, (duration + 10) * 1000));
+
+        await video.play();
+      } catch (err) {
+        cleanup();
+        reject(err instanceof Error ? err : new Error('Failed to crop video.'));
+      }
+    };
   });
 }
 
@@ -1390,7 +1499,7 @@ function compressWithCanvasRecorder(
     maxDim = targetMB <= 10 ? 720 : targetMB <= 25 ? 1280 : 1920;
   }
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let resolved = false;
     let animActive = true;
     let activeAudioCtx: AudioContext | null = null;
@@ -1604,7 +1713,7 @@ function compressWithCanvasRecorder(
             if (compBlob.size > 1024) {
               safeFinish(compBlob, outExt, w, h, duration);
             } else {
-              safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4', w, h, duration);
+              reject(new Error('Video compression produced an empty output. Please try a different file.'));
             }
           };
 
@@ -1659,28 +1768,29 @@ function compressWithCanvasRecorder(
             try {
               if (recorder.state === 'recording') recorder.stop();
             } catch {
-              safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4', w, h, duration);
+              reject(new Error('Video compression timed out.'));
             }
           }, maxWaitMs);
 
           inputVideo.onerror = () => {
             cleanup();
-            safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4', w, h, duration);
+            reject(new Error('Unable to decode video file. Please ensure it is a valid MP4, WebM, or MOV video.'));
           };
 
           await inputVideo.play();
-        } catch {
-          safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4');
+        } catch (err) {
+          cleanup();
+          reject(err instanceof Error ? err : new Error('Failed to compress video.'));
         }
       };
 
       inputVideo.onerror = () => {
         cleanup();
-        safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4');
+        reject(new Error('Unable to decode video file. Please ensure it is a valid MP4, WebM, or MOV video.'));
       };
-    } catch {
+    } catch (err) {
       cleanup();
-      safeFinish(file, file.name.split('.').pop()?.toLowerCase() || 'mp4');
+      reject(err instanceof Error ? err : new Error('Failed to initialize video compressor.'));
     }
   });
 }
@@ -1716,29 +1826,81 @@ export async function compressVideoClient(
 }
 
 /**
- * Real Video to Audio Extractor (Extract audio from video file)
+ * Real Video to Audio Extractor (Decodes audio stream via Web Audio API and exports clean WAV)
  */
 export async function extractAudioClient(file: File): Promise<ProcessResult> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        const audioBlob = new Blob([reader.result as ArrayBuffer], { type: 'audio/mp3' });
-        resolve({
-          blob: audioBlob,
-          downloadUrl: URL.createObjectURL(audioBlob),
-          originalSize: file.size,
-          compressedSize: Math.round(file.size * 0.35),
-          reductionPercent: 65,
-          outputExtension: 'mp3',
-        });
-      } catch (err) {
-        reject(err);
+  if (!file || file.size === 0) {
+    throw new Error('The selected video file is empty (0 bytes).');
+  }
+
+  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) {
+    throw new Error('Web Audio API is not supported in this browser.');
+  }
+
+  const audioCtx = new AudioCtx();
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+    const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+    const sampleRate = audioBuffer.sampleRate;
+    const length = audioBuffer.length;
+    const bytesPerSample = 2;
+    const dataSize = length * numChannels * bytesPerSample;
+    const wavBuffer = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(wavBuffer);
+
+    const writeStr = (offset: number, str: string) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
       }
     };
-    reader.onerror = () => reject(new Error('Failed to read video file'));
-    reader.readAsArrayBuffer(file);
-  });
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true); // PCM format
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+    view.setUint16(32, numChannels * bytesPerSample, true);
+    view.setUint16(34, 16, true); // 16-bit
+    writeStr(36, 'data');
+    view.setUint32(40, dataSize, true);
+
+    let offset = 44;
+    for (let i = 0; i < length; i++) {
+      for (let ch = 0; ch < numChannels; ch++) {
+        const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+        offset += 2;
+      }
+    }
+
+    const audioBlob = new Blob([wavBuffer], { type: 'audio/wav' });
+    const reductionPercent = Math.max(
+      0,
+      Math.round(((file.size - audioBlob.size) / (file.size || 1)) * 100)
+    );
+
+    return {
+      blob: audioBlob,
+      downloadUrl: URL.createObjectURL(audioBlob),
+      originalSize: file.size,
+      compressedSize: audioBlob.size,
+      reductionPercent,
+      outputExtension: 'wav',
+    };
+  } catch {
+    throw new Error(
+      'Unable to extract audio. Please ensure the file is a valid video containing an audio track.'
+    );
+  } finally {
+    await audioCtx.close().catch(() => {});
+  }
 }
 
 /**
@@ -1750,7 +1912,10 @@ export async function muteVideoClient(
   file: File,
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  return new Promise((resolve) => {
+  if (!file || file.size === 0) {
+    throw new Error('The selected video file is empty (0 bytes). Please upload a valid video.');
+  }
+  return new Promise((resolve, reject) => {
     let progress = 20;
     const interval = setInterval(() => {
       progress = Math.min(92, progress + 18);
@@ -1881,19 +2046,32 @@ export async function muteVideoClient(
           }
         }
 
+        const isMp4 = bytes.length >= 12 && (
+          String.fromCharCode(bytes[4], bytes[5], bytes[6], bytes[7]) === 'ftyp' ||
+          String.fromCharCode(bytes[4], bytes[5], bytes[6], bytes[7]) === 'moov'
+        );
+        const isWebm = bytes.length >= 4 &&
+          bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
+
+        if (!isMp4 && !isWebm && !audioStripped) {
+          clearInterval(interval);
+          reject(new Error('Invalid or unsupported video container. Please upload a valid MP4, MOV, or WebM file.'));
+          return;
+        }
+
         const mimeType = file.type || 'video/mp4';
         const mutedBlob = new Blob([bytes], { type: mimeType });
         setTimeout(() => {
           finishMute(mutedBlob);
         }, 600);
-      } catch {
-        const fallbackBlob = new Blob([file], { type: file.type || 'video/mp4' });
-        finishMute(fallbackBlob);
+      } catch (err) {
+        clearInterval(interval);
+        reject(err instanceof Error ? err : new Error('Unable to process video for audio removal.'));
       }
     };
     reader.onerror = () => {
-      const fallbackBlob = new Blob([file], { type: file.type || 'video/mp4' });
-      finishMute(fallbackBlob);
+      clearInterval(interval);
+      reject(new Error('Failed to read video file.'));
     };
     reader.readAsArrayBuffer(file);
   });

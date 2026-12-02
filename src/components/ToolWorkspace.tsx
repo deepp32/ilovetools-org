@@ -399,14 +399,21 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
   // Link QR Generator State
   const [qrLink, setQrLink] = useState<string>('');
   const [qrResolution, setQrResolution] = useState<number>(600);
+  const [qrError, setQrError] = useState<string | null>(null);
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (tool.id !== 'qr-code-generator' || !qrCanvasRef.current) return;
+    const payload = qrLink.trim() || 'https://www.ilovetools.org';
+    if (new TextEncoder().encode(payload).length > 2900) {
+      setQrError('Text is too long for a QR code (max ~2,900 bytes). Please shorten your link or text.');
+      return;
+    }
+    let cancelled = false;
     import('qrcode')
-      .then(({ default: QRCode }) => {
-        if (!qrCanvasRef.current) return;
-        QRCode.toCanvas(qrCanvasRef.current, qrLink.trim() || 'https://www.ilovetools.org', {
+      .then(async ({ default: QRCode }) => {
+        if (cancelled || !qrCanvasRef.current) return;
+        await QRCode.toCanvas(qrCanvasRef.current, payload, {
           width: 260,
           margin: 2,
           color: {
@@ -414,42 +421,45 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
             light: '#ffffff',
           },
         });
+        if (!cancelled) setQrError(null);
       })
-      .catch((e) => {
-        console.error('QR render error:', e);
+      .catch(() => {
+        if (!cancelled) {
+          setQrError('Unable to encode this text into a QR code. Try shortening the input.');
+        }
       });
+    return () => {
+      cancelled = true;
+    };
   }, [tool.id, qrLink]);
 
   const handleDownloadQr = async () => {
-    const { default: QRCode } = await import('qrcode');
-    const tempCanvas = document.createElement('canvas');
-    QRCode.toCanvas(
-      tempCanvas,
-      qrLink.trim() || 'https://www.ilovetools.org',
-      {
+    if (qrError) return;
+    try {
+      const { default: QRCode } = await import('qrcode');
+      const tempCanvas = document.createElement('canvas');
+      await QRCode.toCanvas(tempCanvas, qrLink.trim() || 'https://www.ilovetools.org', {
         width: qrResolution,
         margin: 2,
         color: {
           dark: '#0f172a',
           light: '#ffffff',
         },
-      },
-      (err) => {
-        if (!err) {
-          const a = document.createElement('a');
-          a.href = tempCanvas.toDataURL('image/png');
-          a.download = `qrcode_${qrResolution}px.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          try {
-            triggerConfetti({ particleCount: 60, spread: 50, origin: { y: 0.6 } });
-          } catch {
-            // ignore
-          }
-        }
+      });
+      const a = document.createElement('a');
+      a.href = tempCanvas.toDataURL('image/png');
+      a.download = `qrcode_${qrResolution}px.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      try {
+        triggerConfetti({ particleCount: 60, spread: 50, origin: { y: 0.6 } });
+      } catch {
+        // ignore
       }
-    );
+    } catch {
+      setQrError('Unable to export QR code. Please shorten your input.');
+    }
   };
 
   // Google Docs to PDF State & Handlers
@@ -1435,19 +1445,26 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
               </div>
 
               {/* Live Rendered QR Code Preview */}
-              <div className="p-4 bg-white dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 mb-6 flex flex-col items-center">
-                <canvas ref={qrCanvasRef} className="rounded-xl" />
-                <span className="text-[11px] font-mono text-neutral-400 mt-2 truncate max-w-xs">
-                  {qrLink.trim() || 'https://www.ilovetools.org'}
-                </span>
-              </div>
+              {qrError ? (
+                <div className="w-full max-w-md p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-medium mb-6">
+                  {qrError}
+                </div>
+              ) : (
+                <div className="p-4 bg-white dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 mb-6 flex flex-col items-center">
+                  <canvas ref={qrCanvasRef} className="rounded-xl" />
+                  <span className="text-[11px] font-mono text-neutral-400 mt-2 truncate max-w-xs">
+                    {qrLink.trim() || 'https://www.ilovetools.org'}
+                  </span>
+                </div>
+              )}
 
               {/* Big Action Download Button */}
               <button
                 type="button"
                 onClick={handleDownloadQr}
+                disabled={!!qrError}
                 aria-label="Download QR Code PNG"
-                className="h-11 px-6 rounded-xl bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium text-sm transition-colors cursor-pointer flex items-center gap-2"
+                className="h-11 px-6 rounded-xl bg-neutral-900 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium text-sm transition-colors cursor-pointer flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 Download QR Code (PNG)
