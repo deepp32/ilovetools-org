@@ -2,8 +2,10 @@
 
 ## Core Operating Principles
 1. **Zero Blind Tool Spam:** Never add a tool just to increase page count. Every new tool must solve a **real, validated, underserved problem**.
-2. **110% Readiness Gate:** No tool goes live until it passes full adversarial Playwright QA (valid, zero-byte, corrupt, edge cases, mobile/desktop, zero `pageerror`s, SEO metadata, `sitemap`, and `llms.txt`).
-3. **15–20 Day Observation & Pruning:** Every tool earns its spot on the site. If a tool fails to attract traffic after a fair 15–20 day indexing window AND an SEO/UX upgrade, it is pruned and `301`-redirected to keep site quality high for Google Search & AdSense.
+2. **Daily Full-Site Audit:** Every single day, audit **all live tools** and static pages (`/`, `/about`, `/contact`, `/privacy`, `/terms`, `robots.txt`, `sitemap.xml`, `ads.txt`, `llms.txt`) for broken flows, JS errors, mobile layout, speed, and SEO health.
+3. **Daily Site-Wide & All-Tools Upgrades:** Continuously improve existing tools every day (faster processing, better UX/UI, richer FAQs, higher-CTR metadata, stronger internal links, and AdSense optimization).
+4. **110% Readiness Gate:** No tool goes live until it passes full adversarial Playwright QA (valid, zero-byte, corrupt, edge cases, mobile/desktop, zero `pageerror`s, SEO metadata, `sitemap`, and `llms.txt`).
+5. **15–20 Day Observation & Pruning:** Every tool earns its spot on the site. If a tool fails to attract traffic after a fair 15–20 day indexing window AND an SEO/UX upgrade, it is pruned and `301`-redirected to keep site quality high for Google Search & AdSense.
 
 ---
 
