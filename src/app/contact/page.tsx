@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Mail, MessageSquare, ShieldCheck, Bug, HelpCircle } from 'lucide-react';
+import { MessageSquare, ShieldCheck, Bug, HelpCircle, BookOpen } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contact & Support — Help, Bug Reports & Feedback',
@@ -37,31 +37,13 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
-              <Mail className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-1">
-              Direct Email Support
-            </h2>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3 leading-relaxed">
-              For general inquiries, partnership questions, or privacy/legal notices:
-            </p>
-            <a
-              href="mailto:contact@ilovetools.org"
-              className="text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline"
-            >
-              contact@ilovetools.org
-            </a>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm">
-            <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center mb-4">
               <Bug className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-1">
               Bug Reports &amp; Feature Requests
             </h2>
             <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3 leading-relaxed">
-              Found an edge case with a specific file format or browser? Report it on our public tracker:
+              Found an edge case with a specific file format or want to request a new tool? Open an issue on our public repository:
             </p>
             <a
               href="https://github.com/deepp32/ilovetools-org/issues"
@@ -71,6 +53,24 @@ export default function ContactPage() {
             >
               github.com/deepp32/ilovetools-org/issues
             </a>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center mb-4">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-1">
+              Documentation &amp; Architecture
+            </h2>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3 leading-relaxed">
+              Review how our 100% client-side tools process your files locally with zero server uploads:
+            </p>
+            <Link
+              href="/about"
+              className="text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+            >
+              Read About iLoveTools &amp; Privacy Architecture →
+            </Link>
           </div>
         </div>
 
