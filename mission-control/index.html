@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iLoveTools.org — Growth OS (localhost:4000)</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #111114;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.12);
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; position: relative; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--rose); }
+
+    /* Custom Date Button & Popup */
+    .date-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .date-btn:hover { border-color: #3f3f46; }
+    .date-popup {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: 220px;
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 50;
+    }
+    .date-popup.open { display: block; }
+    .date-opt {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .date-opt:hover, .date-opt.active { background: #1f1f25; color: var(--text); }
+    .date-custom-box {
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      padding-top: 8px;
+      padding-inline: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .date-custom-box input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 14px; }
+    .live-pill { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .run-btn {
+      background: #fafafa;
+      color: #09090b;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .run-btn:hover { opacity: 0.9; }
+    .run-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* KPI Strip (3 cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .text-green { color: var(--green); }
+
+    /* Connected Agent Cards Row */
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 28px 0 12px;
+    }
+    .agents-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+    .agent-card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-width: 0;
+      transition: border-color 0.2s;
+    }
+    .agent-card.running { border-color: var(--green); }
+    .agent-card.done { border-color: #27272a; }
+    .agent-wire {
+      width: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .agent-wire-line {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+    .agent-wire-line.active { background: var(--green); }
+    .agent-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .agent-name { font-size: 13px; font-weight: 600; }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.running, .badge.done, .badge.green {
+      background: var(--green-dim);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--green);
+    }
+    .agent-task { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* Middle 2-Column Section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; }
+
+    /* Horizontal Decimal Bar Chart */
+    .bars { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 12px; font-size: 12px; }
+    .bar-label { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 8px; background: #18181b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--green); border-radius: 999px; opacity: 0.85; transition: width 0.35s ease; }
+    .bar-pct { text-align: right; font-weight: 600; color: var(--green); }
+
+    /* Scrollable Tool Opportunities List */
+    .opp-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opp-scroll::-webkit-scrollbar { width: 5px; }
+    .opp-scroll::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+    .opp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0d0d10;
+      border: 1px solid #1f1f23;
+    }
+    .opp-name { font-size: 13px; font-weight: 500; }
+    .opp-reason { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Scrollable Lower Execution Logs + Live Tools Directory */
+    .feed-list {
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feed-row { padding: 8px 10px; border-radius: 6px; background: #0d0d10; border: 1px solid #1f1f23; color: var(--muted); }
+    .feed-row.ok { color: #a7f3d0; border-color: rgba(16, 185, 129, 0.25); }
+    .feed-row.error { color: #fecdd3; border-color: rgba(244, 63, 94, 0.3); }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tool-chip {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0d0d10;
+      border: 1px solid #1f1f23;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .tool-chip a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .tool-chip a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .kpi-grid, .two-col { grid-template-columns: 1fr; }
+      .agents-row { flex-direction: column; gap: 10px; }
+      .agent-wire { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="header-left">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>iLoveTools</span>
+        </div>
+
+        <button class="date-btn" id="dateToggleBtn" type="button">
+          <span id="dateLabel">Custom Date: This Week</span>
+          <span>▾</span>
+        </button>
+
+        <div class="date-popup" id="datePopup">
+          <button class="date-opt" data-range="Yesterday">Yesterday</button>
+          <button class="date-opt active" data-range="This Week">This Week</button>
+          <button class="date-opt" data-range="Last Week">Last Week</button>
+          <button class="date-opt" data-range="This Month">This Month</button>
+          <button class="date-opt" data-range="Last Month">Last Month</button>
+          <button class="date-opt" data-range="Last 3 Months">Last 3 Months</button>
+          <button class="date-opt" data-range="Last 6 Months">Last 6 Months</button>
+          <button class="date-opt" data-range="1 Year">1 Year</button>
+          <div class="date-custom-box">
+            <span style="font-size:11px;color:#a1a1aa;">Custom Range:</span>
+            <input type="date" id="customStart" />
+            <input type="date" id="customEnd" />
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span id="liveCountText">33 Tools Live</span>
+        </div>
+        <button class="run-btn" id="runAgentsBtn" type="button">▶ Run All Agents</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Minimal KPI Cards -->
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Overall Growth (Since Start)</div>
+        <div class="kpi-val text-green" id="kpiOverall">+24.85%</div>
+        <div class="kpi-sub">Compounding search &amp; AI footprint</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Period Growth Target</div>
+        <div class="kpi-val">+2.50% <span style="font-size:14px;font-weight:500;color:#10b981;" id="kpiActual">+2.74% Actual</span></div>
+        <div class="kpi-sub">Daily target range: +2.00% to +3.00%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Live Platform</div>
+        <div class="kpi-val" id="kpiPlatform">33 Tools • 38 Pages</div>
+        <div class="kpi-sub">100% client-side • 0 server uploads</div>
+      </div>
+    </div>
+
+    <!-- 5 Separate Connected Agent Cards -->
+    <div class="section-title">Connected Agent Pipeline</div>
+    <div class="agents-row">
+      <div class="agent-card" id="agent-1">
+        <div class="agent-top">
+          <span class="agent-name">1. Site Audit Agent</span>
+          <span class="badge" id="badge-1">Waiting</span>
+        </div>
+        <div class="agent-task" id="task-1">Ready to audit all 38 live URLs &amp; sitemaps...</div>
+      </div>
+
+      <div class="agent-wire"><div class="agent-wire-line" id="wire-1"></div></div>
+
+      <div class="agent-card" id="agent-2">
+        <div class="agent-top">
+          <span class="agent-name">2. Opportunity Hunter</span>
+          <span class="badge" id="badge-2">Waiting</span>
+        </div>
+        <div class="agent-task" id="task-2">Finding rare gaps in iLovePDF &amp; portals...</div>
+      </div>
+
+      <div class="agent-wire"><div class="agent-wire-line" id="wire-2"></div></div>
+
+      <div class="agent-card" id="agent-3">
+        <div class="agent-top">
+          <span class="agent-name">3. Builder &amp; QA</span>
+          <span class="badge" id="badge-3">Waiting</span>
+        </div>
+        <div class="agent-task" id="task-3">Playwright 110% QA &amp; edge-case verification...</div>
+      </div>
+
+      <div class="agent-wire"><div class="agent-wire-line" id="wire-3"></div></div>
+
+      <div class="agent-card" id="agent-4">
+        <div class="agent-top">
+          <span class="agent-name">4. Lifecycle Tracker</span>
+          <span class="badge" id="badge-4">Waiting</span>
+        </div>
+        <div class="agent-task" id="task-4">Monitoring 15–20 day traffic &amp; 30-tool floor...</div>
+      </div>
+
+      <div class="agent-wire"><div class="agent-wire-line" id="wire-4"></div></div>
+
+      <div class="agent-card" id="agent-5">
+        <div class="agent-top">
+          <span class="agent-name">5. Deploy &amp; IndexNow</span>
+          <span class="badge" id="badge-5">Waiting</span>
+        </div>
+        <div class="agent-task" id="task-5">Ready to sync Vercel &amp; ping IndexNow...</div>
+      </div>
+    </div>
+
+    <!-- Growth Chart + Scrollable Tool Opportunities -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="chartTitle">Growth Trend (This Week)</span>
+          <span style="font-size:11px;color:#a1a1aa;">Decimal %</span>
+        </div>
+        <div class="bars" id="growthBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Tool Opportunities</span>
+          <span style="font-size:11px;color:#a1a1aa;">Scrollable</span>
+        </div>
+        <div class="opp-scroll" id="oppList"></div>
+      </div>
+    </div>
+
+    <!-- Scroll Down: Live Agent Execution Feed -->
+    <div class="section-title">Live Agent Execution Feed</div>
+    <div class="card">
+      <div class="feed-list" id="feedList">
+        <div class="feed-row">System ready. Click "▶ Run All Agents" to start today's automated audit &amp; growth sprint.</div>
+      </div>
+    </div>
+
+    <!-- Scroll Down: All Live Tools Inventory -->
+    <div class="section-title">Live Tools Inventory (<span id="invCount">33</span>)</div>
+    <div class="card">
+      <div class="tools-grid" id="toolsGrid"></div>
+    </div>
+  </main>
+
+  <script>
+    let stateData = null;
+    let activeRange = 'This Week';
+
+    const dateBtn = document.getElementById('dateToggleBtn');
+    const datePopup = document.getElementById('datePopup');
+    const dateLabel = document.getElementById('dateLabel');
+
+    dateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      datePopup.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!datePopup.contains(e.target) && e.target !== dateBtn) {
+        datePopup.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.date-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.date-opt').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRange = btn.dataset.range;
+        dateLabel.textContent = `Custom Date: ${activeRange}`;
+        datePopup.classList.remove('open');
+        renderChart();
+      });
+    });
+
+    function renderChart() {
+      if (!stateData) return;
+      const rows = stateData.growth.seriesByRange[activeRange] || [];
+      document.getElementById('chartTitle').textContent = `Growth Trend (${activeRange})`;
+      const maxPct = Math.max(4, ...rows.map((r) => r.pct));
+      const container = document.getElementById('growthBars');
+      container.innerHTML = rows.map((r) => {
+        const w = Math.max(4, Math.round((r.pct / maxPct) * 100));
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${r.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
+            <span class="bar-pct">+${r.pct.toFixed(2)}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderState(data) {
+      stateData = data;
+      document.getElementById('liveCountText').textContent = `${data.toolsCount} Tools Live`;
+      document.getElementById('kpiPlatform').textContent = `${data.toolsCount} Tools • ${data.pagesCount} Pages`;
+      document.getElementById('kpiOverall').textContent = `+${data.growth.overallGrowthPercent.toFixed(2)}%`;
+      document.getElementById('kpiActual').textContent = `+${data.growth.actualTodayPercent.toFixed(2)}% Actual`;
+      document.getElementById('invCount').textContent = data.toolsCount;
+
+      renderChart();
+
+      document.getElementById('oppList').innerHTML = data.growth.opportunities.map((o) => `
+        <div class="opp-item">
+          <div>
+            <div class="opp-name">${o.name}</div>
+            <div class="opp-reason">${o.reason}</div>
+          </div>
+          <span class="badge ${o.tone}">${o.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('toolsGrid').innerHTML = data.tools.map((t) => `
+        <div class="tool-chip">
+          <a href="https://www.ilovetools.org/${t.id}" target="_blank" rel="noopener">${t.title}</a>
+          <span class="badge">${t.category}</span>
+        </div>
+      `).join('');
+    }
+
+    fetch('/api/state').then((r) => r.json()).then(renderState);
+
+    const runBtn = document.getElementById('runAgentsBtn');
+    const feedList = document.getElementById('feedList');
+
+    function appendLog(level, text) {
+      const div = document.createElement('div');
+      div.className = `feed-row ${level}`;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+      feedList.prepend(div);
+    }
+
+    runBtn.addEventListener('click', () => {
+      runBtn.disabled = true;
+      runBtn.textContent = 'Running Agents...';
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`agent-${i}`).className = 'agent-card';
+        document.getElementById(`badge-${i}`).className = 'badge';
+        document.getElementById(`badge-${i}`).textContent = 'Waiting';
+        if (i < 5) document.getElementById(`wire-${i}`).classList.remove('active');
+      }
+
+      const es = new EventSource('/api/run-agents');
+      es.addEventListener('agent', (e) => {
+        const d = JSON.parse(e.data);
+        const card = document.getElementById(`agent-${d.id}`);
+        const badge = document.getElementById(`badge-${d.id}`);
+        const task = document.getElementById(`task-${d.id}`);
+        card.className = `agent-card ${d.status}`;
+        badge.className = `badge ${d.status}`;
+        badge.textContent = d.status === 'running' ? 'Running' : d.status === 'done' ? 'Done' : 'Error';
+        task.textContent = d.task;
+        if (d.status === 'done' && d.id < 5) {
+          document.getElementById(`wire-${d.id}`).classList.add('active');
+        }
+      });
+      es.addEventListener('log', (e) => {
+        const d = JSON.parse(e.data);
+        appendLog(d.level, d.text);
+      });
+      es.addEventListener('done', () => {
+        es.close();
+        runBtn.disabled = false;
+        runBtn.textContent = '▶ Run All Agents';
+      });
+      es.onerror = () => {
+        es.close();
+        runBtn.disabled = false;
+        runBtn.textContent = '▶ Run All Agents';
+      };
+    });
+  </script>
+</body>
+</html>
