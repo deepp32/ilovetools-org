@@ -40,7 +40,12 @@ A dedicated **Tool Lifecycle Tracker Agent** evaluates every tool over a **15–
 | **Day 1 – 14** | **Indexing & Observation Window** | Ping IndexNow, verify `HTTP 200` + sitemap, let Google/Bing crawl and rank. Do not judge prematurely. |
 | **Day 15** | **Getting Impressions/Clicks** | Status = **ACTIVE (Keep)**. Identify top queries and double down on internal links. |
 | **Day 15** | **0 Traffic (while peer tools get traffic)** | Status = **UPGRADE NEEDED**. Rewrite `metaTitle`/`metaDescription` for higher CTR, expand FAQ/editorial guide, add stronger internal links from homepage & related tools. Wait 5 more days. |
-| **Day 20+** | **Still 0 Traffic after Upgrade** | Status = **PRUNE**. Remove thin/dead tool from `STARTER_TOOLS` & `sitemap.xml`, and add a permanent `301` redirect in `next.config.ts` to the closest high-performing parent tool. |
+| **Day 20+** | **Still 0 Traffic after Upgrade** | Status = **PRUNE (With Safeguards)**. Only prune if peer tools are actively getting traffic. Never prune core tools or drop below the **30-tool floor**. Remove only dead experimental pages and `301` redirect to the closest parent tool. |
+
+### Anti-Zero-Tools Safeguard Rules
+1. **30-Tool Minimum Floor:** The platform will **never** prune below **30 live tools**.
+2. **Core Flagship Lock:** Core everyday tools (`merge-pdf`, `split-pdf`, `compress-pdf`, `compress-video`, `compress-image`, `image-to-pdf`, `pdf-to-excel`, `pdf-to-word`, `qr-code-generator`, `password-generator`, `word-counter`, `case-converter`) are **permanent** and never pruned.
+3. **Relative-Performance Check:** Never prune a tool if the overall site is still in an indexing lag. Pruning only applies to *new experimental tools* when other tools on the site are already receiving traffic.
 
 ---
 
