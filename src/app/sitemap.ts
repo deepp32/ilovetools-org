@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const prioritySlugs = new Set([
     'resize-pdf-to-a4',
     'pdf-to-zip',
+    'compress-pdf-to-200kb',
     'crop-video',
     'compress-video',
     'word-to-pdf',

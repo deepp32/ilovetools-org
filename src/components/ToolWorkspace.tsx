@@ -93,6 +93,7 @@ import {
   pdfToPptClient,
   resizePdfToA4Client,
   pdfToZipClient,
+  compressPdfToTargetSizeClient,
 } from '@/utils/documentConverters';
 
 interface ToolWorkspaceProps {
@@ -118,6 +119,8 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
   // Quality settings for image compressor
   const [compressionQuality, setCompressionQuality] = useState<number>(0.7);
+  // Target KB for Compress PDF to 200KB tool
+  const [pdfTargetKB, setPdfTargetKB] = useState<number>(200);
 
   // Pixel dimensions & crop area for crop tools
   const [pixelDimensions, setPixelDimensions] = useState<{ width: number; height: number }>({
@@ -988,6 +991,13 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
         setProgress(20);
         const result = await pdfToZipClient(activeFile, (pct) => {
           setProgress(Math.max(20, pct));
+        });
+        setProcessResult(result);
+        setProgress(100);
+      } else if (tool.id === 'compress-pdf-to-200kb') {
+        setProgress(15);
+        const result = await compressPdfToTargetSizeClient(activeFile, pdfTargetKB, (pct) => {
+          setProgress(Math.max(15, pct));
         });
         setProcessResult(result);
         setProgress(100);
@@ -2309,6 +2319,48 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                         </span>
                       )}
                     </div>
+                  </div>
+                )}
+
+                {/* Target KB Selector for Compress PDF to 200KB */}
+                {tool.id === 'compress-pdf-to-200kb' && selectedFile && status === 'idle' && (
+                  <div className="w-full max-w-md bg-neutral-50 dark:bg-neutral-900 p-4 sm:p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 text-left">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white">
+                        Target PDF File Size
+                      </span>
+                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold">
+                        ≤ {pdfTargetKB} KB
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 mb-3">
+                      {[100, 200, 500].map((kb) => (
+                        <button
+                          key={kb}
+                          type="button"
+                          onClick={() => setPdfTargetKB(kb)}
+                          className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                            pdfTargetKB === kb
+                              ? 'border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-900'
+                              : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
+                          }`}
+                        >
+                          {kb} KB {kb === 200 ? '(Default)' : ''}
+                        </button>
+                      ))}
+                    </div>
+                    <label className="block text-[11px] font-medium text-neutral-500 mb-1">
+                      Or enter custom target (KB):
+                    </label>
+                    <input
+                      type="number"
+                      min={50}
+                      max={2000}
+                      value={pdfTargetKB}
+                      onChange={(e) => setPdfTargetKB(Math.max(50, Math.min(2000, Number(e.target.value) || 200)))}
+                      aria-label="Custom target PDF size in KB"
+                      className="w-full h-9 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-xs font-medium text-neutral-900 dark:text-neutral-100"
+                    />
                   </div>
                 )}
 

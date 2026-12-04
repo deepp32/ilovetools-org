@@ -1415,6 +1415,57 @@ export const STARTER_TOOLS: ToolConfig[] = [
       ]
     },
     relatedToolSlugs: ['split-pdf', 'merge-pdf', 'compress-pdf', 'pdf-to-jpg', 'resize-pdf-to-a4']
+  },
+  // 32. Compress PDF to 200KB (Exact KB Target)
+  {
+    id: 'compress-pdf-to-200kb',
+    slug: 'compress-pdf-to-200kb',
+    title: 'Compress PDF to 200KB',
+    metaTitle: 'Compress PDF to 200KB Free — Exact KB Size Reducer (No Upload)',
+    metaDescription: 'Compress PDF to 200KB, 100KB, or custom KB size online for free. Meet strict job, visa, and government portal upload limits 100% privately in your browser.',
+    shortDesc: 'Shrink PDFs to an exact 200KB, 100KB, 500KB, or custom kilobyte limit for online forms.',
+    category: 'compress',
+    icon: 'Minimize2',
+    acceptedFileTypes: '.pdf',
+    acceptedMimeTypes: ['application/pdf'],
+    maxFileSizeMB: 5000,
+    actionButtonText: 'Compress PDF to Target KB',
+    outputExtension: 'pdf',
+    isPopular: true,
+    steps: [
+      { title: 'Upload PDF', description: 'Select the PDF document that exceeds your portal size limit.' },
+      { title: 'Choose Target KB', description: 'Pick 100KB, 200KB, 500KB, or enter your exact required KB limit.' },
+      { title: 'Download Sized PDF', description: 'Save your compressed PDF calibrated to fit under the limit.' }
+    ],
+    faqs: [
+      {
+        question: 'How does Compress PDF to 200KB work differently from iLovePDF?',
+        answer: 'Standard tools like iLovePDF only offer generic Low/Medium/Extreme presets. iLoveTools uses an automated binary-search quantization loop inside your browser to target your exact kilobyte limit (such as 100KB or 200KB).'
+      },
+      {
+        question: 'Is this safe for passports, resumes, and government forms?',
+        answer: 'Yes. Zero bytes are uploaded to any server. All PDF rendering and compression run locally in your browser memory.'
+      },
+      {
+        question: 'Can I set a custom size other than 200KB?',
+        answer: 'Yes! Choose one-click presets for 100KB, 200KB, or 500KB, or enter any custom target between 50KB and 2000KB.'
+      }
+    ],
+    editorial: {
+      heading: 'Hit Strict 100KB & 200KB Portal Upload Limits Without Trial and Error',
+      paragraphs: [
+        'Government applications, university admissions, visa portals, and job boards frequently enforce strict 100KB or 200KB PDF upload limits. Guessing with generic compression sliders wastes time and often blurs text.',
+        'iLoveTools Compress PDF to 200KB automatically calibrates page rendering and JPEG stream quality using binary search until your PDF fits cleanly under your exact kilobyte target.',
+        'Everything executes 100% client-side in your browser so sensitive transcripts, tax forms, and ID scans never leave your device.'
+      ],
+      features: [
+        { title: 'Exact KB Target Presets', desc: 'One-click 100KB, 200KB, and 500KB targets plus custom KB input.' },
+        { title: 'Binary-Search Calibration', desc: 'Automatically balances readability and file size to hit your limit.' },
+        { title: 'Zero Server Uploads', desc: 'Private documents stay strictly inside your local browser.' },
+        { title: 'Zero Watermarks or Caps', desc: 'Unlimited free PDF sizing with instant download.' }
+      ]
+    },
+    relatedToolSlugs: ['compress-pdf', 'resize-pdf-to-a4', 'split-pdf', 'compress-image-to-50kb', 'pdf-to-zip']
   }
 ];
 

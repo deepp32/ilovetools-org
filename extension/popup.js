@@ -223,6 +223,13 @@ const TOOLS = [
     "title": "Convert PDF to ZIP Free Online",
     "desc": "Extract and package individual PDF pages into a single organized, downloadable .zip archive.",
     "category": "pdf"
+  },
+  {
+    "id": "compress-pdf-to-200kb",
+    "slug": "compress-pdf-to-200kb",
+    "title": "Compress PDF to 200KB",
+    "desc": "Shrink PDFs to an exact 200KB, 100KB, 500KB, or custom kilobyte limit for online forms.",
+    "category": "compress"
   }
 ];
 

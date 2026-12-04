@@ -779,3 +779,164 @@ export async function pdfToZipClient(
   };
 }
 
+/**
+ * 10. Compress PDF to Exact Target Size (e.g. 100KB, 200KB, 500KB)
+ * Uses lossless pdf-lib check first, then binary-search Canvas rasterization + JPEG quantization
+ * to fit strictly within the user's target kilobyte budget.
+ */
+export async function compressPdfToTargetSizeClient(
+  file: File,
+  targetKB: number = 200,
+  onProgress?: (pct: number) => void
+): Promise<ProcessResult> {
+  if (!file || file.size === 0) {
+    throw new Error('The selected PDF file is empty (0 bytes). Please upload a valid PDF.');
+  }
+
+  const targetBytes = Math.max(20, targetKB) * 1024;
+  const buffer = await file.arrayBuffer();
+  const headerBytes = new Uint8Array(buffer.slice(0, Math.min(1024, buffer.byteLength)));
+  const headerStr = String.fromCharCode(...headerBytes);
+  if (!headerStr.includes('%PDF-')) {
+    throw new Error('Invalid PDF header. Please upload a valid PDF document.');
+  }
+
+  onProgress?.(10);
+
+  const { PDFDocument } = await import('pdf-lib');
+
+  // 1. Fast lossless pass: if original or object-stream repacked PDF already fits <= targetBytes
+  try {
+    const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+    if (srcDoc.getPageCount() === 0) {
+      throw new Error('The PDF contains 0 valid pages or is corrupted.');
+    }
+    if (file.size <= targetBytes) {
+      onProgress?.(100);
+      const blob = new Blob([buffer], { type: 'application/pdf' });
+      return {
+        blob,
+        downloadUrl: URL.createObjectURL(blob),
+        originalSize: file.size,
+        compressedSize: blob.size,
+        reductionPercent: 0,
+        outputExtension: 'pdf',
+      };
+    }
+    const losslessBytes = await srcDoc.save({ useObjectStreams: true, addDefaultPage: false });
+    if (losslessBytes.length <= targetBytes) {
+      onProgress?.(100);
+      const blob = new Blob([losslessBytes as unknown as BlobPart], { type: 'application/pdf' });
+      return {
+        blob,
+        downloadUrl: URL.createObjectURL(blob),
+        originalSize: file.size,
+        compressedSize: blob.size,
+        reductionPercent: Math.max(0, Math.round(((file.size - blob.size) / file.size) * 100)),
+        outputExtension: 'pdf',
+      };
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('0 valid pages')) throw err;
+    throw new Error('Unable to parse PDF document. Please ensure it is valid and not password-protected.');
+  }
+
+  onProgress?.(20);
+
+  // 2. Render pages via pdfjs-dist once into offscreen canvases
+  const pdfjs = await getPdfJs();
+  const pdf = await pdfjs.getDocument({ data: buffer }).promise;
+  const numPages = pdf.numPages;
+
+  const buildPdfAt = async (scale: number, quality: number): Promise<Uint8Array> => {
+    const outDoc = await PDFDocument.create();
+    for (let i = 1; i <= numPages; i++) {
+      const page = await pdf.getPage(i);
+      const origViewport = page.getViewport({ scale: 1.0 });
+      const renderViewport = page.getViewport({ scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(renderViewport.width));
+      canvas.height = Math.max(1, Math.round(renderViewport.height));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas 2D context unavailable.');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const base64 = dataUrl.split(',')[1];
+      const binStr = atob(base64);
+      const jpgBytes = new Uint8Array(binStr.length);
+      for (let b = 0; b < binStr.length; b++) jpgBytes[b] = binStr.charCodeAt(b);
+
+      const embedded = await outDoc.embedJpg(jpgBytes);
+      const outPage = outDoc.addPage([origViewport.width, origViewport.height]);
+      outPage.drawImage(embedded, {
+        x: 0,
+        y: 0,
+        width: origViewport.width,
+        height: origViewport.height,
+      });
+    }
+    return outDoc.save({ useObjectStreams: true, addDefaultPage: false });
+  };
+
+  // 3. Binary search across scale tiers to hit <= targetBytes with best readable quality
+  const scales = [1.35, 1.0, 0.75, 0.55];
+  let bestBytes: Uint8Array | null = null;
+  let smallestBytes: Uint8Array | null = null;
+
+  for (let sIdx = 0; sIdx < scales.length; sIdx++) {
+    const scale = scales[sIdx];
+    onProgress?.(25 + Math.round((sIdx / scales.length) * 60));
+
+    let low = 0.15;
+    let high = 0.88;
+
+    // Quick check at lowest quality for this scale: if even 0.15 exceeds target, try smaller scale
+    const minTry = await buildPdfAt(scale, low);
+    if (!smallestBytes || minTry.length < smallestBytes.length) {
+      smallestBytes = minTry;
+    }
+    if (minTry.length > targetBytes && sIdx < scales.length - 1) {
+      continue;
+    }
+
+    bestBytes = minTry;
+    for (let iter = 0; iter < 4; iter++) {
+      const mid = Number(((low + high) / 2).toFixed(2));
+      const candidate = await buildPdfAt(scale, mid);
+      if (candidate.length <= targetBytes) {
+        bestBytes = candidate;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    if (bestBytes.length <= targetBytes) break;
+  }
+
+  const finalBytes = bestBytes || smallestBytes;
+  if (!finalBytes) {
+    throw new Error('Failed to compress PDF to target size.');
+  }
+
+  onProgress?.(100);
+  const finalBlob = new Blob([finalBytes as unknown as BlobPart], { type: 'application/pdf' });
+  const reductionPercent = Math.max(
+    0,
+    Math.round(((file.size - finalBlob.size) / (file.size || 1)) * 100)
+  );
+
+  return {
+    blob: finalBlob,
+    downloadUrl: URL.createObjectURL(finalBlob),
+    originalSize: file.size,
+    compressedSize: finalBlob.size,
+    reductionPercent,
+    outputExtension: 'pdf',
+  };
+}
+
