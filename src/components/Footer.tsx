@@ -103,7 +103,15 @@ export default function Footer() {
 
         <div className="pt-6 border-t border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
           <p>© 2026 iLoveTools. All processing performed locally in your browser.</p>
-          <div className="flex items-center gap-4 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <Link href="/about" aria-label="About Us" className="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
+              About Us
+            </Link>
+            <span>•</span>
+            <Link href="/contact" aria-label="Contact Us" className="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
+              Contact
+            </Link>
+            <span>•</span>
             <Link href="/privacy" aria-label="Privacy Policy" className="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
               Privacy Policy
             </Link>

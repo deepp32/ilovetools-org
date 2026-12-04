@@ -373,6 +373,77 @@ function HomeContent() {
             </p>
           </div>
         </div>
+
+        {/* Comparison & Architecture Guide (SEO + AdSense Content Value) */}
+        <section className="mt-12 pt-12 border-t border-neutral-200/80 dark:border-neutral-800 space-y-10">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 mb-3">
+              iLoveTools vs. Cloud File Converters (Like iLovePDF)
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Most online PDF and video utilities upload your files to remote servers, queue your job behind paid tiers, and limit how many tasks you can run per day. iLoveTools flips that model by executing every conversion directly inside your browser using WebAssembly, WebCodecs, and local Canvas engines.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-950/60">
+                  <th className="py-3.5 px-4 font-semibold text-neutral-900 dark:text-neutral-100">Feature</th>
+                  <th className="py-3.5 px-4 font-semibold text-rose-600 dark:text-rose-400">iLoveTools.org</th>
+                  <th className="py-3.5 px-4 font-semibold text-neutral-600 dark:text-neutral-400">Cloud Converters (e.g. iLovePDF)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-200/70 dark:divide-neutral-800/70 text-neutral-600 dark:text-neutral-300">
+                <tr>
+                  <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">File Privacy</td>
+                  <td className="py-3 px-4">100% local in-browser processing (0 server uploads)</td>
+                  <td className="py-3 px-4">Files uploaded &amp; temporarily stored on remote servers</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">Daily Task Limits</td>
+                  <td className="py-3 px-4">Unlimited free conversions</td>
+                  <td className="py-3 px-4">Restricted free quota; subscription required for bulk</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">Video &amp; Audio Suite</td>
+                  <td className="py-3 px-4">Includes Video Compressor, Crop Video, GIF &amp; Audio tools</td>
+                  <td className="py-3 px-4">Focused on PDFs only (no video/audio utilities)</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">Upload Wait Time</td>
+                  <td className="py-3 px-4">Instant local read (no upload bandwidth needed)</td>
+                  <td className="py-3 px-4">Depends on internet upload speed &amp; server queue</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">Watermarks &amp; Sign-Up</td>
+                  <td className="py-3 px-4">Zero watermarks, zero account required</td>
+                  <td className="py-3 px-4">Account prompts for batch &amp; pro features</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Platform FAQ */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800">
+              <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 mb-1.5">
+                Are my confidential PDFs and videos safe?
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Yes. All 32 tools execute locally on your device. Neither your source files nor your converted downloads ever touch an external server.
+              </p>
+            </div>
+            <div className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800">
+              <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 mb-1.5">
+                Which browsers and devices are supported?
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                iLoveTools works on modern Chrome, Edge, Safari, and Firefox across Windows, macOS, Linux, iOS, and Android with no software installation required.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

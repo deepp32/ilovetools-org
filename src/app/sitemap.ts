@@ -41,6 +41,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...toolUrls,
     {
+      url: `${baseUrl}/about`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: stableReleaseDate,
       changeFrequency: 'monthly' as const,
