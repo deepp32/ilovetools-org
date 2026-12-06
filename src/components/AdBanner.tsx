@@ -19,6 +19,7 @@ const DEFAULT_AD_SLOTS: Record<AdBannerProps['placement'], string> = {
 
 export default function AdBanner({ placement, className = '', slotId }: AdBannerProps) {
   const [isDismissed, setIsDismissed] = useState(false);
+  const [adStatus, setAdStatus] = useState<'pending' | 'filled' | 'unfilled'>('pending');
   const insRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef<boolean>(false);
 
@@ -92,7 +93,23 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
     }
   }, [adsenseClientId, isValidSlot, isDismissed]);
 
-  if (isDismissed) return null;
+  useEffect(() => {
+    const el = insRef.current;
+    if (!el || typeof MutationObserver === 'undefined') return;
+
+    const syncStatus = () => {
+      const status = el.getAttribute('data-ad-status');
+      if (status === 'filled') setAdStatus('filled');
+      else if (status === 'unfilled') setAdStatus('unfilled');
+    };
+    syncStatus();
+
+    const mo = new MutationObserver(syncStatus);
+    mo.observe(el, { attributes: true, attributeFilter: ['data-ad-status'] });
+    return () => mo.disconnect();
+  }, [isDismissed]);
+
+  if (isDismissed || (placement === 'sticky-footer' && adStatus === 'unfilled')) return null;
 
   // Real Manual AdSense Units: ONLY rendered when a valid numeric ad slot ID is provided
   if (adsenseClientId && isValidSlot) {
@@ -161,17 +178,21 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
     }
 
     if (placement === 'sticky-footer') {
+      const isFilled = adStatus === 'filled';
       return (
         <aside
           aria-label="Advertisement"
-          className={`fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md border-t border-neutral-200 dark:border-neutral-800 py-2 px-4 shadow-lg flex items-center justify-center ${className}`}
+          aria-hidden={!isFilled}
+          className={`fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md border-t border-neutral-200 dark:border-neutral-800 py-2 px-3 sm:px-4 shadow-lg flex items-center justify-center transition-opacity duration-200 ${
+            isFilled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          } ${className}`}
         >
-          <div className="max-w-4xl w-full flex items-center justify-between gap-4">
-            <div className="flex-1 flex items-center justify-center">
+          <div className="max-w-4xl w-full flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+            <div className="flex-1 min-w-0 flex items-center justify-center overflow-hidden">
               <ins
                 ref={insRef}
                 className="adsbygoogle"
-                style={{ display: 'inline-block', width: '728px', height: '50px' }}
+                style={{ display: 'block', width: '100%', maxWidth: '728px', height: '50px' }}
                 data-ad-client={adsenseClientId}
                 data-ad-slot={resolvedSlotId}
               />
@@ -179,7 +200,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
             <button
               onClick={() => setIsDismissed(true)}
               aria-label="Close Advertisement"
-              className="p-1 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+              className="shrink-0 p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
