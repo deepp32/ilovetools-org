@@ -23,14 +23,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'image-to-pdf',
   ]);
 
-  const toolUrls = STARTER_TOOLS.map((tool) => {
+  const toolUrls = STARTER_TOOLS.flatMap((tool) => {
     const isPriority = prioritySlugs.has(tool.slug);
-    return {
-      url: `${baseUrl}/${tool.slug}`,
-      lastModified: isPriority ? recentUpdateDate : stableReleaseDate,
-      changeFrequency: (isPriority ? 'daily' : 'weekly') as 'daily' | 'weekly',
-      priority: isPriority ? 1.0 : 0.9,
-    };
+    const freq = (isPriority ? 'daily' : 'weekly') as 'daily' | 'weekly';
+    const lastMod = isPriority ? recentUpdateDate : stableReleaseDate;
+    return [
+      {
+        url: `${baseUrl}/${tool.slug}`,
+        lastModified: lastMod,
+        changeFrequency: freq,
+        priority: isPriority ? 1.0 : 0.9,
+      },
+      {
+        url: `${baseUrl}/hi/${tool.slug}`,
+        lastModified: recentUpdateDate,
+        changeFrequency: freq,
+        priority: isPriority ? 0.9 : 0.8,
+      },
+      {
+        url: `${baseUrl}/gu/${tool.slug}`,
+        lastModified: recentUpdateDate,
+        changeFrequency: freq,
+        priority: isPriority ? 0.9 : 0.8,
+      },
+    ];
   });
 
   return [
