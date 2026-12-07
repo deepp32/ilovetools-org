@@ -93,28 +93,28 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
-      {
-        source: "/bitcoin-address-generator",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/bitcoin-address-generator/:path*",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/heart-symbols-unicode",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/heart-symbols-unicode/:path*",
-        destination: "/",
-        permanent: true,
-      },
+    const legacySlugs = [
+      "bitcoin-address-generator",
+      "heart-symbols-unicode",
+      "random-ipv6-generator",
+      "ip-extractor",
+      "random-domain-generator",
+      "ssn-extractor",
+      "extract-uuid-guid",
+      "phone-number-extractor",
+      "what-is-my-ip-address",
+      "random-guid-generator",
+      "alchemical-symbols-unicode",
+      "mac-address-extractor",
+      "bitcoin-address-extractor",
+      "random-mac-generator",
+      "fake-ip-generator",
+      "letter-like-symbols-unicode",
     ];
+    return legacySlugs.flatMap((slug) => [
+      { source: `/${slug}`, destination: "/", permanent: true },
+      { source: `/${slug}/:path*`, destination: "/", permanent: true },
+    ]);
   },
 };
 
