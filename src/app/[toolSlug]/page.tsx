@@ -66,12 +66,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     alternates: {
       canonical: `/${tool.slug}`,
-      languages: {
-        en: `/${tool.slug}`,
-        hi: `/hi/${tool.slug}`,
-        gu: `/gu/${tool.slug}`,
-        'x-default': `/${tool.slug}`,
-      },
     },
   };
 }
