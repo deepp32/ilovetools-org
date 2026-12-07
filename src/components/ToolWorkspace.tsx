@@ -813,6 +813,13 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
         });
         setProcessResult(result);
         setProgress(100);
+      } else if (tool.id === 'resize-signature-to-20kb') {
+        setProgress(35);
+        const result = await compressImageToTargetSizeClient(activeFile, 20 * 1024, (pct) => {
+          setProgress(Math.max(35, pct));
+        });
+        setProcessResult(result);
+        setProgress(100);
       } else if (tool.id === 'compress-pdf') {
         setProgress(45);
         const result = await compressPdfClient(activeFile, compressionQuality);
@@ -994,9 +1001,10 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
         });
         setProcessResult(result);
         setProgress(100);
-      } else if (tool.id === 'compress-pdf-to-200kb') {
+      } else if (tool.id === 'compress-pdf-to-200kb' || tool.id === 'compress-pdf-to-100kb') {
         setProgress(15);
-        const result = await compressPdfToTargetSizeClient(activeFile, pdfTargetKB, (pct) => {
+        const target = tool.id === 'compress-pdf-to-100kb' && pdfTargetKB === 200 ? 100 : pdfTargetKB;
+        const result = await compressPdfToTargetSizeClient(activeFile, target, (pct) => {
           setProgress(Math.max(15, pct));
         });
         setProcessResult(result);
@@ -2323,7 +2331,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 )}
 
                 {/* Target KB Selector for Compress PDF to 200KB */}
-                {tool.id === 'compress-pdf-to-200kb' && selectedFile && status === 'idle' && (
+                {(tool.id === 'compress-pdf-to-200kb' || tool.id === 'compress-pdf-to-100kb') && selectedFile && status === 'idle' && (
                   <div className="w-full max-w-md bg-neutral-50 dark:bg-neutral-900 p-4 sm:p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 text-left">
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white">

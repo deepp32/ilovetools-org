@@ -694,6 +694,7 @@ export const STARTER_TOOLS: ToolConfig[] = [
     actionButtonText: 'Crop & Resize Video',
     outputExtension: 'mp4',
     isVideo: true,
+    hasPixelEditor: true,
     steps: [
       { title: 'Upload Video', description: 'Select the video clip you want to re-frame.' },
       { title: 'Choose Framing & Ratio', description: 'Select 9:16 for TikTok/Reels, 1:1 for square, or 16:9 for landscape.' },
@@ -1466,6 +1467,60 @@ export const STARTER_TOOLS: ToolConfig[] = [
       ]
     },
     relatedToolSlugs: ['compress-pdf', 'resize-pdf-to-a4', 'split-pdf', 'compress-image-to-50kb', 'pdf-to-zip']
+  },
+
+  // 34. Compress PDF to 100KB
+  {
+    id: 'compress-pdf-to-100kb',
+    slug: 'compress-pdf-to-100kb',
+    title: 'Compress PDF to 100KB',
+    metaTitle: 'Compress PDF to 100KB Online Free — Exact Size Reducer',
+    metaDescription: 'Compress PDF to 100KB or under online for free. Ideal for government job portals, visa applications, and exam forms. 100% private in-browser.',
+    shortDesc: 'Shrink PDF files to 100KB or less for strict job, visa, and university upload portals.',
+    category: 'compress',
+    icon: 'FileArchive',
+    acceptedFileTypes: '.pdf',
+    acceptedMimeTypes: ['application/pdf'],
+    maxFileSizeMB: 5000,
+    actionButtonText: 'Compress PDF to 100KB',
+    outputExtension: 'pdf',
+    steps: [
+      { title: 'Select PDF File', description: 'Upload your PDF document directly in the browser.' },
+      { title: 'Auto-Target 100KB', description: 'Our binary-search engine scales pages to fit under 100KB.' },
+      { title: 'Download Ready PDF', description: 'Save your portal-ready PDF with zero watermarks.' }
+    ],
+    faqs: [
+      { question: 'How does Compress PDF to 100KB work?', answer: 'It renders and optimizes PDF pages using a binary-search quality targeter inside your browser until the output is 100KB or smaller.' },
+      { question: 'Are my PDF documents uploaded?', answer: 'Never. All compression happens locally on your device.' }
+    ],
+    relatedToolSlugs: ['compress-pdf-to-200kb', 'compress-pdf', 'resize-pdf-to-a4', 'compress-image-to-50kb']
+  },
+
+  // 35. Resize Signature to 20KB
+  {
+    id: 'resize-signature-to-20kb',
+    slug: 'resize-signature-to-20kb',
+    title: 'Resize Signature to 20KB',
+    metaTitle: 'Resize Signature to 20KB Online Free — SSC, UPSC & PAN',
+    metaDescription: 'Resize and compress signature image to 20KB or 10KB–20KB online for free. Perfect for SSC, UPSC, PAN card, and passport forms. 100% private.',
+    shortDesc: 'Compress and resize scanned signature photos to 20KB for SSC, UPSC, PAN, and exam portals.',
+    category: 'compress',
+    icon: 'Minimize2',
+    acceptedFileTypes: '.jpg,.jpeg,.png,.webp',
+    acceptedMimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+    maxFileSizeMB: 5000,
+    actionButtonText: 'Compress Signature to 20KB',
+    outputExtension: 'jpg',
+    steps: [
+      { title: 'Upload Signature Photo', description: 'Select your scanned or photographed signature (JPG, PNG, WebP).' },
+      { title: 'Auto-Compress to 20KB', description: 'Automatically targets 20KB or under while keeping ink sharp.' },
+      { title: 'Download Signature', description: 'Save your portal-ready signature image instantly.' }
+    ],
+    faqs: [
+      { question: 'Will my signature stay clear under 20KB?', answer: 'Yes! Our binary-search compressor preserves crisp contrast while hitting the exact 20KB limit.' },
+      { question: 'Is it safe for my personal signature?', answer: '100% safe. Your signature never leaves your browser.' }
+    ],
+    relatedToolSlugs: ['compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image', 'crop-photo']
   }
 ];
 
