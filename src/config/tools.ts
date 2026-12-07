@@ -1493,6 +1493,16 @@ export const STARTER_TOOLS: ToolConfig[] = [
       { question: 'How does Compress PDF to 100KB work?', answer: 'It renders and optimizes PDF pages using a binary-search quality targeter inside your browser until the output is 100KB or smaller.' },
       { question: 'Are my PDF documents uploaded?', answer: 'Never. All compression happens locally on your device.' }
     ],
+    editorial: {
+      heading: 'Why Compress PDF to 100KB Locally?',
+      paragraphs: [
+        'Compress PDF to 100KB is built for strict government job portals, visa applications, and exam forms that reject files over 100KB.',
+      ],
+      features: [
+        { title: 'Exact 100KB Target', desc: 'Binary-search scaling hits 100KB or under automatically.' },
+        { title: 'Zero Server Uploads', desc: 'Private documents stay strictly inside your local browser.' }
+      ]
+    },
     relatedToolSlugs: ['compress-pdf-to-200kb', 'compress-pdf', 'resize-pdf-to-a4', 'compress-image-to-50kb']
   },
 
@@ -1520,6 +1530,16 @@ export const STARTER_TOOLS: ToolConfig[] = [
       { question: 'Will my signature stay clear under 20KB?', answer: 'Yes! Our binary-search compressor preserves crisp contrast while hitting the exact 20KB limit.' },
       { question: 'Is it safe for my personal signature?', answer: '100% safe. Your signature never leaves your browser.' }
     ],
+    editorial: {
+      heading: 'Why Resize Signature to 20KB Locally?',
+      paragraphs: [
+        'Resize Signature to 20KB prepares scanned or photographed signatures for SSC, UPSC, PAN card, and passport upload portals.',
+      ],
+      features: [
+        { title: 'Exact 20KB Limit', desc: 'Automatically compresses signature images to 20KB or less.' },
+        { title: '100% Private', desc: 'Your personal signature is processed locally and never uploaded.' }
+      ]
+    },
     relatedToolSlugs: ['compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image', 'crop-photo']
   }
 ];
