@@ -16,12 +16,21 @@ for (const match of slugMatches) {
   }
 }
 
+// Read blog posts
+const blogDir = path.join(__dirname, '../content/blog');
+let blogSlugs = [];
+if (fs.existsSync(blogDir)) {
+  blogSlugs = fs.readdirSync(blogDir).map(file => file.replace(/\.mdx?$/, ''));
+}
+
 const urlList = [
   `${BASE_URL}/`,
   `${BASE_URL}/about`,
   `${BASE_URL}/contact`,
   `${BASE_URL}/privacy`,
   `${BASE_URL}/terms`,
+  `${BASE_URL}/blog`,
+  ...blogSlugs.map(s => `${BASE_URL}/blog/${s}`),
   ...slugs.map(s => `${BASE_URL}/${s}`),
   ...slugs.map(s => `${BASE_URL}/hi/${s}`),
   ...slugs.map(s => `${BASE_URL}/gu/${s}`)

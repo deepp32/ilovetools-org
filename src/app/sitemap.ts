@@ -81,5 +81,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/blog/compress-pdf-for-visa`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    },
   ];
 }
