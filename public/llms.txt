@@ -43,6 +43,11 @@
 - [Password Generator](https://www.ilovetools.org/password-generator): Cryptographically secure password generator via browser Web Crypto CSPRNG with entropy scoring.
 - [Word Counter](https://www.ilovetools.org/word-counter): Real-time analysis of words, characters, sentences, paragraphs, and reading time.
 - [Case Converter](https://www.ilovetools.org/case-converter): Transforms text between UPPERCASE, lowercase, Title Case, Sentence case, and camelCase.
+- [Compress Image to 50KB](https://www.ilovetools.org/compress-image-to-50kb): Compress photos to strictly under 50KB for job applications, passports, and visa portals.
+- [Compress Image to 100KB](https://www.ilovetools.org/compress-image-to-100kb): Compress photos to strictly under 100KB for visa portals, passports, and online applications.
+- [Compress PDF to 200KB](https://www.ilovetools.org/compress-pdf-to-200kb): Compress PDF to 200KB, 100KB, or custom KB size online for free to meet strict upload limits.
+- [Compress PDF to 100KB](https://www.ilovetools.org/compress-pdf-to-100kb): Compress PDF to 100KB or under online for free for government job portals and visa applications.
+- [Resize Signature to 20KB](https://www.ilovetools.org/resize-signature-to-20kb): Resize and compress signature image to 20KB for SSC, UPSC, PAN card, and passport forms.
 
 ## Privacy & Security Architecture
 - **100% Client-Side Execution**: File bytes are loaded into browser memory via HTML5 File API and processed using WebAssembly and client-side JavaScript.

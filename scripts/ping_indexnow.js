@@ -18,9 +18,13 @@ for (const match of slugMatches) {
 
 const urlList = [
   `${BASE_URL}/`,
+  `${BASE_URL}/about`,
+  `${BASE_URL}/contact`,
   `${BASE_URL}/privacy`,
   `${BASE_URL}/terms`,
-  ...slugs.map(s => `${BASE_URL}/${s}`)
+  ...slugs.map(s => `${BASE_URL}/${s}`),
+  ...slugs.map(s => `${BASE_URL}/hi/${s}`),
+  ...slugs.map(s => `${BASE_URL}/gu/${s}`)
 ];
 
 console.log(`Found ${urlList.length} URLs to submit to IndexNow:`);

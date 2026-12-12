@@ -110,6 +110,10 @@ const nextConfig: NextConfig = {
       "random-mac-generator",
       "fake-ip-generator",
       "letter-like-symbols-unicode",
+      "px-to-em-rem-to-pixel-converter-online-tool",
+      "latin-alphabet-symbols-unicode",
+      "ipv6-extractor",
+      "random-ip-generator-online-tool",
     ];
     return legacySlugs.flatMap((slug) => [
       { source: `/${slug}`, destination: "/", permanent: true },
