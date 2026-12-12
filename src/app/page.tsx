@@ -374,6 +374,21 @@ function HomeContent() {
           </div>
         </div>
 
+        {/* SEO Discovery Section (Targeting Deep Tool Pages) */}
+        <section className="mt-16 pt-12 border-t border-neutral-200/80 dark:border-neutral-800">
+          <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">Popular Online Tools & Utilities</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-neutral-600 dark:text-neutral-400">
+            <Link href="/compress-pdf-to-100kb" className="hover:text-rose-600 dark:hover:text-rose-400">Compress PDF to 100KB</Link>
+            <Link href="/resize-signature-to-20kb" className="hover:text-rose-600 dark:hover:text-rose-400">Resize Signature to 20KB</Link>
+            <Link href="/compress-image-to-50kb" className="hover:text-rose-600 dark:hover:text-rose-400">Compress Image to 50KB</Link>
+            <Link href="/word-to-pdf" className="hover:text-rose-600 dark:hover:text-rose-400">Word to PDF Converter</Link>
+            <Link href="/pdf-to-excel" className="hover:text-rose-600 dark:hover:text-rose-400">PDF to Excel Converter</Link>
+            <Link href="/compress-video" className="hover:text-rose-600 dark:hover:text-rose-400">Compress Video Online</Link>
+            <Link href="/image-to-pdf" className="hover:text-rose-600 dark:hover:text-rose-400">Image to PDF Converter</Link>
+            <Link href="/password-generator" className="hover:text-rose-600 dark:hover:text-rose-400">Secure Password Generator</Link>
+          </div>
+        </section>
+
         {/* Comparison & Architecture Guide (SEO + AdSense Content Value) */}
         <section className="mt-12 pt-12 border-t border-neutral-200/80 dark:border-neutral-800 space-y-10">
           <div className="max-w-3xl">
