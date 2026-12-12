@@ -85,18 +85,14 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           />
 
           {data.toolSlug && (
-            <div className="mt-12 p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-1">
-                  Ready to compress your file now?
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                  Try our secure, 100% private free tool with zero server uploads.
-                </p>
+            <div className="sticky top-20 z-10 my-8 p-6 rounded-2xl bg-rose-600 shadow-xl shadow-rose-600/20 flex items-center justify-between gap-4">
+              <div className="text-white">
+                <h3 className="text-lg font-bold">Ready to compress your file?</h3>
+                <p className="text-rose-50 text-sm hidden sm:block">Secure, private, 100% free tool.</p>
               </div>
               <Link
                 href={`/${data.toolSlug}`}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-colors shrink-0 shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-white text-rose-600 font-bold hover:bg-rose-50 transition-colors shrink-0 shadow-sm"
               >
                 Open Tool Now →
               </Link>
