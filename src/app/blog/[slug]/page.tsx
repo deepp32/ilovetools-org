@@ -70,10 +70,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-12">
         <article className="prose dark:prose-invert max-w-none">
           <div className="mb-8">
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
-              Growth Guide &amp; SEO Article
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mt-4 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
               {data.title}
             </h1>
             <p className="text-neutral-500 text-sm">Published on {data.date}</p>
