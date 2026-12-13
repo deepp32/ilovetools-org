@@ -1,10 +1,12 @@
 import { MetadataRoute } from 'next';
 import { STARTER_TOOLS } from '@/config/tools';
+import fs from 'fs';
+import path from 'path';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ilovetools.org';
   const stableReleaseDate = new Date('2026-11-20T00:00:00.000Z');
-  const recentUpdateDate = new Date('2026-11-25T00:00:00.000Z');
+  const recentUpdateDate = new Date('2026-12-12T00:00:00.000Z');
 
   // Priority flagship tools being indexed & boosted from live search queries
   const prioritySlugs = new Set([
@@ -21,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'password-generator',
     'pdf-to-excel',
     'image-to-pdf',
+    'compress-pdf-to-100kb',
+    'resize-signature-to-20kb',
   ]);
 
   const toolUrls = STARTER_TOOLS.flatMap((tool) => {
@@ -32,22 +36,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${baseUrl}/${tool.slug}`,
         lastModified: lastMod,
         changeFrequency: freq,
-        priority: isPriority ? 1.0 : 0.9,
+        priority: isPriority ? 0.9 : 0.8,
       },
       {
         url: `${baseUrl}/hi/${tool.slug}`,
         lastModified: recentUpdateDate,
         changeFrequency: freq,
-        priority: isPriority ? 0.9 : 0.8,
+        priority: isPriority ? 0.8 : 0.7,
       },
       {
         url: `${baseUrl}/gu/${tool.slug}`,
         lastModified: recentUpdateDate,
         changeFrequency: freq,
-        priority: isPriority ? 0.9 : 0.8,
+        priority: isPriority ? 0.8 : 0.7,
       },
     ];
   });
+
+  // Dynamic Blog URLs
+  const blogDir = path.join(process.cwd(), 'content/blog');
+  let blogUrls: MetadataRoute.Sitemap = [];
+  if (fs.existsSync(blogDir)) {
+    const blogFiles = fs.readdirSync(blogDir);
+    blogUrls = blogFiles.map(file => ({
+      url: `${baseUrl}/blog/${file.replace(/\.mdx?$/, '')}`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
+  }
 
   return [
     {
@@ -61,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/about`,
       lastModified: recentUpdateDate,
       changeFrequency: 'monthly' as const,
-      priority: 0.6,
+      priority: 0.5,
     },
     {
       url: `${baseUrl}/contact`,
@@ -87,11 +104,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/blog/compress-pdf-for-visa`,
-      lastModified: recentUpdateDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    },
+    ...blogUrls,
   ];
 }
