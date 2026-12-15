@@ -1,52 +1,77 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { ShieldCheck } from 'lucide-react';
+import { Moon, Sun, Search } from 'lucide-react';
 import { CATEGORIES } from '@/config/tools';
 import BrandLogo from './BrandLogo';
 
 interface HeaderProps {
   activeCategory?: string;
   onSelectCategory?: (id: string) => void;
+  onFocusSearch?: () => void;
 }
 
-export default function Header({ activeCategory = 'all', onSelectCategory }: HeaderProps) {
+export default function Header({ activeCategory = 'all', onSelectCategory, onFocusSearch }: HeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('ilovetools_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const dark = saved ? saved === 'dark' : prefersDark;
+      setIsDark(dark);
+      document.documentElement.classList.toggle('dark', dark);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('ilovetools_theme', next ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const handleCategoryClick = (categoryId: string) => {
     if (pathname === '/') {
-      // On homepage: select category and smoothly scroll down to the tools section
-      if (onSelectCategory) {
-        onSelectCategory(categoryId);
-      }
+      if (onSelectCategory) onSelectCategory(categoryId);
       setTimeout(() => {
         const el = document.getElementById('tools-catalog');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 50);
     } else {
-      // From any tool page: navigate to homepage with category parameter and jump to tools section
       router.push(`/?category=${categoryId}#tools-catalog`);
     }
   };
 
+  const handleSearchShortcut = () => {
+    if (pathname === '/' && onFocusSearch) {
+      onFocusSearch();
+    } else {
+      router.push('/#tools-catalog');
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        {/* Brand Logo with Signature Red Heart */}
+    <header className="sticky top-0 z-50 w-full bg-[#faf9f6]/90 dark:bg-[#0c0c0e]/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="shrink-0 group flex items-center transition-opacity hover:opacity-95"
+          className="shrink-0 flex items-center transition-opacity hover:opacity-90"
           aria-label="iLoveTools Homepage"
         >
           <BrandLogo size="md" />
         </Link>
 
-        {/* Categories Navigation */}
         <nav className="hidden md:flex items-center gap-1" aria-label="Tool Categories">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -59,8 +84,8 @@ export default function Header({ activeCategory = 'all', onSelectCategory }: Hea
                 aria-pressed={isActive}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 font-semibold border border-rose-200/70 dark:border-rose-900/50 shadow-xs'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-900'
+                    ? 'bg-neutral-200/70 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-900'
                 }`}
               >
                 {cat.label}
@@ -69,36 +94,28 @@ export default function Header({ activeCategory = 'all', onSelectCategory }: Hea
           })}
         </nav>
 
-        {/* Security / Privacy Trust Indicator */}
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-[13px] font-medium text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            Client-Side Only
-          </span>
-        </div>
-      </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSearchShortcut}
+            aria-label="Search tools"
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-neutral-500 dark:text-neutral-400 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Search</span>
+            <kbd className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 pl-1">⌘K</kbd>
+          </button>
 
-      {/* Mobile Category Scrollbar */}
-      <div className="md:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-neutral-100 dark:border-neutral-800/60 scrollbar-none" aria-label="Mobile Tool Categories">
-        {CATEGORIES.map((cat) => {
-          const isActive = activeCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => handleCategoryClick(cat.id)}
-              aria-label={`View ${cat.label}`}
-              aria-pressed={isActive}
-              className={`px-3 py-1 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                isActive
-                  ? 'bg-rose-600 text-white font-semibold shadow-xs'
-                  : 'text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-900'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
+          >
+            {isDark ? <Sun className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.5} />}
+            <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
       </div>
     </header>
   );
