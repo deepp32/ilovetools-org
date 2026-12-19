@@ -1184,7 +1184,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
           {/* Dedicated Google Docs to PDF Converter OR Link QR Code Generator OR Standard File Upload Section */}
           {tool.id === 'google-docs-to-pdf' ? (
             <div className="w-full rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-10 flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-xl bg-neutral-50 dark:bg-neutral-950/40 text-neutral-900 dark:text-neutral-100 flex items-center justify-center mb-4">
                 <FileText className="w-6 h-6" />
               </div>
 
@@ -1210,7 +1210,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   placeholder="https://docs.google.com/document/d/.../edit"
                   className={`w-full h-11 pl-10 pr-24 rounded-xl border bg-neutral-50 dark:bg-neutral-950 text-sm font-medium focus:outline-none transition-colors ${
                     googleDocError
-                      ? 'border-rose-400 dark:border-rose-600 focus:border-rose-500'
+                      ? 'border-neutral-400 dark:border-neutral-900 focus:border-neutral-900'
                       : 'border-neutral-200 dark:border-neutral-800 focus:border-neutral-900 dark:focus:border-neutral-100'
                   }`}
                 />
@@ -1253,7 +1253,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
               {/* Error Warning */}
               {googleDocError && (
-                <div className="flex items-center gap-1.5 text-xs text-rose-500 mb-3 text-left">
+                <div className="flex items-center gap-1.5 text-xs text-neutral-900 mb-3 text-left">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{googleDocError}</span>
                 </div>
@@ -1265,7 +1265,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 <button
                   type="button"
                   onClick={() => {
-                    setGoogleDocLink('https://docs.google.com/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit');
+                    setGoogleDocLink('https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit');
                     setGoogleDocError(null);
                   }}
                   aria-label="Try with sample Google Doc link"
@@ -1280,18 +1280,18 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 const docInfo = extractGoogleDocInfo(googleDocLink);
                 if (!docInfo) return null;
                 return (
-                  <div className="w-full max-w-xl mb-6 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/20 flex items-center justify-between text-left">
+                  <div className="w-full max-w-xl mb-6 p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-900/60 bg-neutral-50/60 dark:bg-neutral-950/20 flex items-center justify-between text-left">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-900/40 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+                        <div className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-200">
                           {docInfo.label} Detected
                         </div>
                       </div>
                     </div>
-                    <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-white dark:bg-neutral-900 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400 bg-white dark:bg-neutral-900 px-2 py-0.5 rounded-md border border-neutral-200 dark:border-neutral-800 shrink-0">
                       Ready to Export
                     </span>
                   </div>
@@ -1344,7 +1344,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 aria-label={`Download converted ${googleDocFormat.toUpperCase()} file`}
                 className={`w-full max-w-xl h-12 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm ${
                   extractGoogleDocInfo(googleDocLink) && !isDownloadingGoogleDoc
-                    ? 'bg-rose-600 hover:bg-rose-700 text-white cursor-pointer hover:shadow-rose-500/20 hover:shadow-lg'
+                    ? 'bg-neutral-900 hover:bg-neutral-700 text-white cursor-pointer hover:shadow-neutral-900/20 hover:shadow-lg'
                     : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed'
                 }`}
               >
@@ -1364,7 +1364,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
               {/* Helpful Sharing Advice Callout */}
               <div className="w-full max-w-xl mt-6 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-950/60 text-left">
                 <div className="flex items-center gap-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 mb-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                  <ShieldCheck className="w-4 h-4 text-neutral-500" />
                   <span>How to export any Google Doc:</span>
                 </div>
                 <ol className="text-xs text-neutral-500 dark:text-neutral-400 space-y-1 list-decimal list-inside leading-relaxed">
@@ -1398,7 +1398,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   onFocus={(e) => e.target.select()}
                   onChange={(e) => setQrLink(e.target.value)}
                   placeholder="Paste your link or type text here..."
-                  className="w-full h-11 pl-10 pr-10 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-sm font-medium focus:outline-none focus:border-rose-500 dark:focus:border-rose-500 transition-colors shadow-2xs"
+                  className="w-full h-11 pl-10 pr-10 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-sm font-medium focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-900 transition-colors shadow-2xs"
                 />
                 {qrLink && (
                   <button
@@ -1464,7 +1464,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
               {/* Live Rendered QR Code Preview */}
               {qrError ? (
-                <div className="w-full max-w-md p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-medium mb-6">
+                <div className="w-full max-w-md p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 text-xs font-medium mb-6">
                   {qrError}
                 </div>
               ) : (
@@ -1547,7 +1547,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 if (passSymbols) pool += 30;
                 const entropy = Math.round(passwordLength * Math.log2(Math.max(2, pool)));
                 let strengthLabel = 'Weak';
-                let strengthColor = 'bg-red-500';
+                let strengthColor = 'bg-neutral-300';
                 let strengthPercent = 25;
                 if (entropy >= 85) {
                   strengthLabel = 'Cryptographically Unbreakable';
@@ -1555,11 +1555,11 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   strengthPercent = 100;
                 } else if (entropy >= 60) {
                   strengthLabel = 'Very Strong';
-                  strengthColor = 'bg-emerald-500';
+                  strengthColor = 'bg-neutral-500';
                   strengthPercent = 75;
                 } else if (entropy >= 45) {
                   strengthLabel = 'Moderate';
-                  strengthColor = 'bg-amber-500';
+                  strengthColor = 'bg-neutral-500';
                   strengthPercent = 50;
                 }
                 return (
@@ -1758,7 +1758,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       type="button"
                       onClick={() => setCaseText('')}
                       aria-label="Clear text input"
-                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-400 hover:text-red-500 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-400 hover:text-neutral-600 transition-colors cursor-pointer"
                     >
                       Clear
                     </button>
@@ -1861,10 +1861,12 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
               onDragOver={onDragOver}
               onDragLeave={onDragLeave}
               onDrop={onDrop}
-              className={`w-full rounded-2xl border-2 border-dashed p-8 md:p-12 flex flex-col items-center justify-center text-center transition-colors relative overflow-hidden ${
+              className={`w-full rounded-2xl flex flex-col items-center justify-center text-center transition-colors relative overflow-hidden ${
                 isDragging
-                  ? 'border-rose-500 bg-rose-50/40 dark:border-rose-500 dark:bg-rose-950/20'
-                  : 'border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900/90 hover:border-rose-300 dark:hover:border-rose-900/50'
+                  ? 'border-2 border-dashed border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 p-8 md:p-12'
+                  : (isMultiFile ? selectedFiles.length === 0 : !selectedFile)
+                  ? 'py-4 px-4 bg-transparent'
+                  : 'border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141418] p-6 sm:p-8'
               }`}
             >
             <input
@@ -1884,26 +1886,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
             />
 
             {(isMultiFile ? selectedFiles.length === 0 : !selectedFile) ? (
-              <div className="flex flex-col items-center">
-                <div className="w-14 h-14 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center mb-4">
-                  <Upload className="w-7 h-7" />
-                </div>
-
-                <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mb-1.5">
-                  {tool.id === 'image-to-pdf'
-                    ? 'Drop your images here'
-                    : tool.id === 'merge-pdf'
-                    ? 'Drop your PDF files here'
-                    : 'Drop your file here'}
-                </h2>
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
-                  {tool.id === 'image-to-pdf'
-                    ? 'Select single or multiple JPG, PNG, or WebP photos to convert into a clean PDF document'
-                    : tool.id === 'merge-pdf'
-                    ? 'Select single or multiple PDF documents to merge into a single file'
-                    : `Supports ${tool.acceptedFileTypes.toUpperCase().replace(/\./g, ' ')} • No file size limit (100% private)`}
-                </p>
-
+              <div className="flex flex-col items-center py-2">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
@@ -1914,17 +1897,23 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       ? 'Select Multiple PDF Files from device'
                       : `Select ${tool.title} file from device`
                   }
-                  className="h-12 px-8 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
+                  className="h-16 sm:h-[72px] min-w-[270px] sm:min-w-[330px] px-8 sm:px-12 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-base sm:text-xl transition-colors cursor-pointer flex items-center justify-center gap-3 shadow-sm"
                 >
-                  <FileIcon className="w-4 h-4" />
+                  <Upload className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
                   {tool.id === 'image-to-pdf'
-                    ? 'Select Images (JPG, PNG, WebP)'
+                    ? 'Select images'
                     : tool.id === 'merge-pdf'
-                    ? 'Select Multiple PDF Files'
-                    : 'Select File'}
+                    ? 'Select PDF files'
+                    : tool.acceptedFileTypes.includes('.pdf')
+                    ? 'Select PDF file'
+                    : tool.isVideo || tool.acceptedFileTypes.includes('.mp4')
+                    ? 'Select video file'
+                    : tool.acceptedFileTypes.includes('.docx')
+                    ? 'Select Word file'
+                    : 'Select image file'}
                 </button>
-                <span className="text-xs sm:text-sm text-neutral-400 mt-3">
-                  or click to browse from your device
+                <span className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-3">
+                  or drop {tool.acceptedFileTypes.includes('.pdf') ? 'PDF' : tool.isVideo ? 'video' : 'file'} here · {tool.acceptedFileTypes.toUpperCase().replace(/\./g, ' ')} · 100% private
                 </span>
               </div>
             ) : (
@@ -1961,7 +1950,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                           type="button"
                           onClick={handleReset}
                           aria-label="Clear all files from queue"
-                          className="px-3 py-1.5 rounded-lg bg-neutral-200 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-neutral-700 dark:text-neutral-300 hover:text-red-600 text-xs font-medium transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-950/40 text-neutral-700 dark:text-neutral-300 hover:text-neutral-600 text-xs font-medium transition-colors cursor-pointer"
                         >
                           Clear
                         </button>
@@ -2015,7 +2004,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                               onClick={() => handleRemoveFile(idx)}
                               title="Remove file"
                               aria-label={`Remove ${file.name} from queue`}
-                              className="p-1.5 text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
+                              className="p-1.5 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-950/40 rounded-lg transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -2025,7 +2014,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     </div>
 
                     {tool.id === 'merge-pdf' && selectedFiles.length === 1 && (
-                      <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-700 dark:text-amber-300 text-left">
+                      <div className="mt-3 p-3 bg-neutral-50 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs text-neutral-700 dark:text-neutral-300 text-left">
                         <strong>1 PDF in queue:</strong> Click <strong>Add More</strong> or drop another PDF to merge 2 or more files into one unified document.
                       </div>
                     )}
@@ -2049,7 +2038,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       onClick={handleReset}
                       title="Remove file"
                       aria-label="Remove uploaded file and reset tool"
-                      className="p-2 text-neutral-400 hover:text-red-500 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer"
+                      className="p-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -2058,14 +2047,14 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
                 {/* 50KB Guarantee Badge */}
                 {tool.id === 'compress-image-to-50kb' && status === 'idle' && (
-                  <div className="w-full max-w-md bg-emerald-50/80 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/80 mb-4 text-left">
+                  <div className="w-full max-w-md bg-neutral-50/80 dark:bg-neutral-950/40 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800/80 mb-4 text-left">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+                      <ShieldCheck className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
+                      <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-200">
                         Target Ceiling: Strictly ≤ 50 KB
                       </span>
                     </div>
-                    <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed">
+                    <p className="text-[11px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
                       Our multi-pass in-browser engine automatically calculates the exact quality and dimensions to guarantee your photo passes strict recruitment, visa, and passport portal limits.
                     </p>
                   </div>
@@ -2073,14 +2062,14 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
                 {/* 100KB Guarantee Badge */}
                 {tool.id === 'compress-image-to-100kb' && status === 'idle' && (
-                  <div className="w-full max-w-md bg-sky-50/80 dark:bg-sky-950/40 p-4 rounded-xl border border-sky-200 dark:border-sky-800/80 mb-4 text-left">
+                  <div className="w-full max-w-md bg-neutral-50/80 dark:bg-neutral-950/40 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800/80 mb-4 text-left">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-                      <span className="text-xs font-semibold text-sky-900 dark:text-sky-200">
+                      <ShieldCheck className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
+                      <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-200">
                         Target Ceiling: Strictly ≤ 100 KB
                       </span>
                     </div>
-                    <p className="text-[11px] text-sky-700 dark:text-sky-300 leading-relaxed">
+                    <p className="text-[11px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
                       Our multi-pass in-browser engine automatically optimizes image quality and dimensions to ensure your file strictly satisfies official portals requiring files under 100KB.
                     </p>
                   </div>
@@ -2129,7 +2118,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   <div className="w-full max-w-md bg-neutral-50 dark:bg-neutral-900/90 p-4 sm:p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 mb-4 text-left">
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
-                        <Percent className="w-3.5 h-3.5 text-rose-500" />
+                        <Percent className="w-3.5 h-3.5 text-neutral-900" />
                         Select Compression Level:
                       </span>
                       <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
@@ -2154,7 +2143,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                             aria-pressed={isSelected}
                             className={`relative py-3 px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                               isSelected
-                                ? 'border-rose-600 bg-rose-500 text-white font-bold shadow-md shadow-rose-500/20 scale-[1.02]'
+                                ? 'border-neutral-900 bg-neutral-900 text-white font-bold shadow-md shadow-neutral-900/20 scale-[1.02]'
                                 : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900 font-medium'
                             }`}
                           >
@@ -2162,7 +2151,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                             <span
                               className={`text-[10px] font-medium mt-0.5 px-1.5 py-0.5 rounded ${
                                 isSelected
-                                  ? 'bg-rose-700 text-rose-100'
+                                  ? 'bg-neutral-700 text-neutral-100'
                                   : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400'
                               }`}
                             >
@@ -2247,7 +2236,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                         type="button"
                         onClick={() => setSelectedPages([])}
                         aria-label="Clear all page selections"
-                        className="py-1.5 px-2 rounded-lg text-xs font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-red-400 hover:text-red-600 transition-colors cursor-pointer text-center"
+                        className="py-1.5 px-2 rounded-lg text-xs font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-neutral-400 hover:text-neutral-600 transition-colors cursor-pointer text-center"
                       >
                         Clear
                       </button>
@@ -2320,7 +2309,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                         Selected: <strong className="text-neutral-900 dark:text-neutral-100">{selectedPages.length}</strong> of {pdfPageCount} pages
                       </span>
                       {selectedPages.length === 0 ? (
-                        <span className="text-red-500 font-medium">Please select at least 1 page</span>
+                        <span className="text-neutral-600 font-medium">Please select at least 1 page</span>
                       ) : (
                         <span className="text-neutral-400 truncate max-w-[160px] text-right">
                           Pages: {selectedPages.join(', ')}
@@ -2337,7 +2326,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       <span className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white">
                         Target PDF File Size
                       </span>
-                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold">
+                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-950/60 text-neutral-700 dark:text-neutral-300 font-semibold">
                         ≤ {pdfTargetKB} KB
                       </span>
                     </div>
@@ -2552,10 +2541,12 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       <div
                         className={`font-black text-xl tracking-widest select-none pointer-events-none transition-all ${
                           watermarkColor === 'red'
-                            ? 'text-red-500'
+                            ? 'text-neutral-800'
                             : watermarkColor === 'gray'
                             ? 'text-neutral-500'
-                            : 'text-blue-500'
+                            : watermarkColor === 'blue'
+                            ? 'text-neutral-500'
+                            : 'text-neutral-800'
                         }`}
                         style={{
                           opacity: watermarkOpacity,
@@ -2670,7 +2661,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                           aria-pressed={resizeLockAspect}
                           className={`flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
                             resizeLockAspect
-                              ? 'text-rose-600 dark:text-rose-400'
+                              ? 'text-neutral-900 dark:text-neutral-400'
                               : 'text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300'
                           }`}
                         >
@@ -2862,7 +2853,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                             checked={pageNumberSkipFirst}
                             aria-label="Do not number first page (cover page)"
                             onChange={(e) => setPageNumberSkipFirst(e.target.checked)}
-                            className="w-4 h-4 rounded border-neutral-300 text-rose-600 focus:ring-rose-500"
+                            className="w-4 h-4 rounded border-neutral-300 text-neutral-900 focus:ring-neutral-900"
                           />
                           <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                             Skip cover / 1st page
@@ -2904,7 +2895,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     <div className="flex justify-between items-center text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
                       <span className="flex items-center gap-1.5">
                         {tool.id === 'compress-video' && (
-                          <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping inline-block" />
+                          <span className="w-2 h-2 rounded-full bg-neutral-900 animate-ping inline-block" />
                         )}
                         {tool.id === 'mute-video'
                           ? 'Muting video & generating silent clip...'
@@ -2917,7 +2908,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     <div className="w-full h-2.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden relative">
                       <div
                         className={`h-full rounded-full transition-all duration-150 ease-out relative overflow-hidden ${
-                          tool.id === 'compress-video' ? 'bg-rose-500' : 'bg-neutral-900 dark:bg-white'
+                          tool.id === 'compress-video' ? 'bg-neutral-900' : 'bg-neutral-900 dark:bg-white'
                         }`}
                         style={{ width: `${Math.max(2, progress)}%` }}
                       />
@@ -2949,15 +2940,22 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
 
                 {/* Error Banner */}
                 {status === 'error' && (
-                  <div className="w-full max-w-md p-3.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl text-xs text-red-600 dark:text-red-400 my-4 text-center">
-                    {errorMessage}
+                  <div className="w-full max-w-md p-3.5 bg-neutral-50 dark:bg-neutral-950/40 border border-neutral-200 dark:border-neutral-800 rounded-xl my-4 text-center">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 mb-2">{errorMessage}</p>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 underline cursor-pointer"
+                    >
+                      Try another file
+                    </button>
                   </div>
                 )}
 
                 {/* Success Card with Real Before & After Metrics */}
                 {status === 'completed' && processResult && (
                   <div className="w-full max-w-md p-5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl flex flex-col items-center text-center my-4">
-                    <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mb-2">
+                    <div className="w-10 h-10 rounded-full bg-neutral-100 dark:bg-neutral-950/60 text-neutral-600 flex items-center justify-center mb-2">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
                     <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
@@ -2974,7 +2972,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                               {formatBytes(processResult.originalSize)}
                             </span>
                           </div>
-                          <div className="text-emerald-600 font-bold flex items-center gap-1">
+                          <div className="text-neutral-600 font-bold flex items-center gap-1">
                             <TrendingDown className="w-4 h-4" />
                             -{processResult.reductionPercent}%
                           </div>
@@ -3051,7 +3049,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                       type="button"
                       onClick={handleDownload}
                       aria-label={`Download processed ${tool.title} file`}
-                      className="w-full h-12 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
+                      className="w-full h-12 rounded-xl bg-neutral-900 hover:bg-neutral-700 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
                     >
                       <Download className="w-4 h-4" />
                       Download {tool.id === 'merge-pdf' ? 'Merged PDF' : tool.id === 'split-pdf' ? 'Extracted PDF' : tool.id === 'rotate-pdf' ? 'Rotated PDF' : tool.id === 'watermark-pdf' ? 'Watermarked PDF' : tool.id === 'resize-image' ? 'Resized Image' : tool.id === 'add-page-numbers-to-pdf' ? 'Numbered PDF' : tool.id === 'mute-video' ? 'Video (No Audio)' : `${(tool.category === 'convert' || tool.category === 'pdf' ? tool.outputExtension : (processResult.outputExtension || tool.outputExtension)).toUpperCase()} File`}
@@ -3077,7 +3075,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   (tool.id === 'merge-pdf' && selectedFiles.length < 2) ||
                   (tool.id === 'split-pdf' && selectedPages.length === 0)
                 }
-                className="w-full max-w-md h-12 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
+                className="w-full max-w-md h-12 rounded-xl bg-neutral-900 hover:bg-neutral-700 disabled:opacity-40 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
               >
                 {status === 'processing' ? (
                   <>
@@ -3229,7 +3227,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800"
                   >
                     <div className="flex items-center gap-2 mb-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-neutral-600 dark:text-neutral-400 shrink-0" />
                       <h3 className="font-semibold text-neutral-900 dark:text-white text-base">
                         {feat.title}
                       </h3>
@@ -3262,14 +3260,14 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     href={`/${rel.slug}`}
                     prefetch={true}
                     aria-label={`Open ${rel.title} tool`}
-                    className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 hover:border-rose-200 dark:hover:border-rose-900/60 hover:shadow-2xs transition-all group flex flex-col justify-between"
+                    className="p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-200 dark:hover:border-neutral-900/60 hover:shadow-2xs transition-all group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
-                        <span className="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-100 dark:border-rose-900/40">
+                        <span className="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded bg-neutral-50 dark:bg-neutral-950/40 text-neutral-700 dark:text-neutral-300 border border-neutral-100 dark:border-neutral-900/40">
                           {rel.category}
                         </span>
-                        <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 group-hover:text-rose-700 dark:group-hover:text-rose-300 transition-colors flex items-center gap-0.5">
+                        <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors flex items-center gap-0.5">
                           Open →
                         </span>
                       </div>

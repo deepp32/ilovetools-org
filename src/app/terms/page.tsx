@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col bg-[#f5f5fa] dark:bg-[#0c0c0e] text-neutral-900 dark:text-neutral-100">
       <Header />
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12 sm:py-16">
@@ -59,7 +59,7 @@ export default function TermsPage() {
             <h2 className="text-xl font-bold text-neutral-900 dark:text-white">
               3. Disclaimer of Warranties (&quot;As-Is&quot; Software)
             </h2>
-            <div className="p-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm leading-relaxed">
+            <div className="p-5 rounded-xl bg-[#f5f5fa] dark:bg-[#0c0c0e]/40 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 text-sm leading-relaxed">
               <strong>IMPORTANT LEGAL DISCLAIMER:</strong> All services and software tools are provided strictly on an <strong>&quot;AS IS&quot;</strong> and <strong>&quot;AS AVAILABLE&quot;</strong> basis without warranties of any kind, either express or implied, including but not limited to fitness for a particular purpose, non-infringement, or error-free operation. Users are solely responsible for maintaining backup copies of their original documents, videos, and images prior to processing.
             </div>
           </section>

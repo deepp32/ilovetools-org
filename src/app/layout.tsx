@@ -166,7 +166,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans selection:bg-rose-600 selection:text-white dark:selection:bg-rose-500 dark:selection:text-white bg-neutral-50 dark:bg-[#0a0a0b] text-neutral-900 dark:text-neutral-100">
+      <body className="min-h-full flex flex-col font-sans selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black bg-neutral-50 dark:bg-[#0a0a0b] text-neutral-900 dark:text-neutral-100">
         {children}
         {/* Google Analytics - Non-blocking */}
         <Script

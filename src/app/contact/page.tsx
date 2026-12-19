@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col bg-[#f5f5fa] dark:bg-[#0c0c0e] text-neutral-900 dark:text-neutral-100">
       <Header />
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12 sm:py-16">
@@ -36,7 +36,7 @@ export default function ContactPage() {
         {/* Contact Channels */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm">
-            <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center mb-4">
               <Bug className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-1">
@@ -49,7 +49,7 @@ export default function ContactPage() {
               href="https://github.com/deepp32/ilovetools-org/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+              className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
             >
               github.com/deepp32/ilovetools-org/issues
             </a>
@@ -67,7 +67,7 @@ export default function ContactPage() {
             </p>
             <Link
               href="/about"
-              className="text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+              className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
             >
               Read About iLoveTools &amp; Privacy Architecture →
             </Link>
@@ -77,7 +77,7 @@ export default function ContactPage() {
         {/* Helpful Troubleshooting */}
         <section className="space-y-6">
           <h2 className="text-2xl font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-rose-500" />
+            <HelpCircle className="w-5 h-5 text-neutral-900" />
             Quick Troubleshooting Before Reaching Out
           </h2>
 
@@ -106,15 +106,15 @@ export default function ContactPage() {
               </h3>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 You can review our{' '}
-                <Link href="/privacy" className="text-rose-600 dark:text-rose-400 font-medium hover:underline">
+                <Link href="/privacy" className="text-neutral-900 dark:text-neutral-100 font-medium hover:underline">
                   Privacy Policy
                 </Link>
                 ,{' '}
-                <Link href="/terms" className="text-rose-600 dark:text-rose-400 font-medium hover:underline">
+                <Link href="/terms" className="text-neutral-900 dark:text-neutral-100 font-medium hover:underline">
                   Terms of Service
                 </Link>
                 , and{' '}
-                <Link href="/about" className="text-rose-600 dark:text-rose-400 font-medium hover:underline">
+                <Link href="/about" className="text-neutral-900 dark:text-neutral-100 font-medium hover:underline">
                   About Us
                 </Link>{' '}
                 pages anytime.
@@ -122,7 +122,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex items-center gap-3 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300">
+          <div className="p-4 rounded-xl bg-neutral-50/70 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800 flex items-center gap-3 text-xs sm:text-sm text-neutral-800 dark:text-neutral-300">
             <ShieldCheck className="w-5 h-5 shrink-0" />
             <span>
               Security Tip: Never email confidential files or passwords when reporting a bug—describe the file format and browser version instead.

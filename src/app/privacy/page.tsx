@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col bg-[#f5f5fa] dark:bg-[#0c0c0e] text-neutral-900 dark:text-neutral-100">
       <Header />
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12 sm:py-16">
         <div className="mb-10 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-medium mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5fa] dark:bg-[#0c0c0e]/60 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 text-xs font-medium mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Architecture-Level Privacy Guarantee</span>
           </div>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         {/* Core Guarantee Card */}
         <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 mb-10 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-900/40 text-neutral-900 dark:text-neutral-600 flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div>

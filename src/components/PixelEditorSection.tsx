@@ -635,7 +635,7 @@ export default function PixelEditorSection({
 
             {/* Corner Badge */}
             <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-lg font-mono border border-white/10 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
               <span>
                 {activePreset} • {width} × {height} px
               </span>
@@ -648,7 +648,7 @@ export default function PixelEditorSection({
                   type="button"
                   onClick={toggleVideoPlay}
                   aria-label={isPlaying ? 'Pause video preview' : 'Play video preview'}
-                  className="flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition cursor-pointer"
+                  className="flex items-center gap-1.5 font-semibold text-neutral-900 hover:text-neutral-700 transition cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   <span>{isPlaying ? 'Pause Video' : 'Play Video'}</span>

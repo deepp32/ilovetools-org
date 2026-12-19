@@ -77,19 +77,19 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           </div>
 
           <div
-            className="mt-6 space-y-4 leading-relaxed text-neutral-700 dark:text-neutral-300 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-2 [&>ul]:list-disc [&>ul]:pl-6 [&>ol]:list-decimal [&>ol]:pl-6 [&>a]:text-rose-600 [&>a]:dark:text-rose-400 [&>a]:underline"
+            className="mt-6 space-y-4 leading-relaxed text-neutral-700 dark:text-neutral-300 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-2 [&>ul]:list-disc [&>ul]:pl-6 [&>ol]:list-decimal [&>ol]:pl-6 [&>a]:text-neutral-900 [&>a]:dark:text-neutral-100 [&>a]:underline"
             dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
 
           {data.toolSlug && (
-            <div className="sticky top-20 z-10 my-8 p-6 rounded-2xl bg-rose-600 shadow-xl shadow-rose-600/20 flex items-center justify-between gap-4">
+            <div className="sticky top-20 z-10 my-8 p-6 rounded-2xl bg-black shadow-lg flex items-center justify-between gap-4">
               <div className="text-white">
                 <h3 className="text-lg font-bold">Ready to compress your file?</h3>
-                <p className="text-rose-50 text-sm hidden sm:block">Secure, private, 100% free tool.</p>
+                <p className="text-neutral-100 text-sm hidden sm:block">Secure, private, 100% free tool.</p>
               </div>
               <Link
                 href={`/${data.toolSlug}`}
-                className="px-5 py-2.5 rounded-xl bg-white text-rose-600 font-bold hover:bg-rose-50 transition-colors shrink-0 shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-white text-black font-bold hover:bg-neutral-100 transition-colors shrink-0 shadow-sm"
               >
                 Open Tool Now →
               </Link>

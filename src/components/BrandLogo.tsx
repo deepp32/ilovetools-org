@@ -27,30 +27,27 @@ export default function BrandLogo({
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      {/* Signature Red Heart Mark */}
+      {/* Signature red heart icon mark */}
       <div
-        className={`${iconSizes[size]} bg-gradient-to-br from-rose-500 via-rose-600 to-rose-700 shadow-sm flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}
-        style={{
-          boxShadow: '0 2px 8px -2px rgba(225, 29, 72, 0.4)',
-        }}
+        className={`${iconSizes[size]} bg-rose-600 flex items-center justify-center shrink-0 shadow-xs`}
         aria-hidden="true"
       >
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="w-4 h-4 sm:w-5 sm:h-5 text-white drop-shadow-xs"
+          className="w-4 h-4 sm:w-5 sm:h-5 text-white"
         >
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
       </div>
 
-      {/* Wordmark with signature "Love" in rose/red */}
+      {/* Wordmark with signature red Love */}
       {showWordmark && (
         <span
           className={`font-bold tracking-tight text-neutral-900 dark:text-white ${textSizes[size]} flex items-center`}
         >
           <span>i</span>
-          <span className="text-rose-600 dark:text-rose-500 transition-colors">Love</span>
+          <span className="text-rose-600 dark:text-rose-500">Love</span>
           <span>Tools</span>
         </span>
       )}

@@ -109,15 +109,19 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
     return () => mo.disconnect();
   }, [isDismissed]);
 
-  if (isDismissed || (placement === 'sticky-footer' && adStatus === 'unfilled')) return null;
+  if (isDismissed || adStatus === 'unfilled') return null;
 
   // Real Manual AdSense Units: ONLY rendered when a valid numeric ad slot ID is provided
   if (adsenseClientId && isValidSlot) {
+    const isFilled = adStatus === 'filled';
     if (placement === 'top-leaderboard') {
       return (
         <aside
           aria-label="Advertisement"
-          className={`w-full max-w-5xl mx-auto my-3 px-4 flex flex-col items-center ${className}`}
+          aria-hidden={!isFilled}
+          className={`w-full max-w-5xl mx-auto px-4 flex flex-col items-center overflow-hidden transition-opacity duration-200 ${
+            isFilled ? 'my-3 opacity-100' : 'h-0 my-0 opacity-0 pointer-events-none'
+          } ${className}`}
         >
           <span className="text-[10px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">
             Advertisement
@@ -125,7 +129,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
           <ins
             ref={insRef}
             className="adsbygoogle"
-            style={{ display: 'block' }}
+            style={{ display: 'block', width: '100%' }}
             data-ad-client={adsenseClientId}
             data-ad-slot={resolvedSlotId}
             data-ad-format="horizontal"
@@ -139,7 +143,10 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
       return (
         <aside
           aria-label="Advertisement"
-          className={`hidden xl:flex flex-col items-center w-[160px] shrink-0 sticky top-24 self-start my-6 ${className}`}
+          aria-hidden={!isFilled}
+          className={`hidden xl:flex flex-col items-center shrink-0 sticky top-24 self-start overflow-hidden transition-opacity duration-200 ${
+            isFilled ? 'w-[160px] my-6 opacity-100' : 'w-0 h-0 my-0 opacity-0 pointer-events-none'
+          } ${className}`}
         >
           <span className="text-[10px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">
             Advertisement
@@ -159,7 +166,10 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
       return (
         <aside
           aria-label="Advertisement"
-          className={`w-full max-w-3xl mx-auto my-8 px-4 flex flex-col items-center ${className}`}
+          aria-hidden={!isFilled}
+          className={`w-full max-w-3xl mx-auto px-4 flex flex-col items-center overflow-hidden transition-opacity duration-200 ${
+            isFilled ? 'my-8 opacity-100' : 'h-0 my-0 opacity-0 pointer-events-none'
+          } ${className}`}
         >
           <span className="text-[10px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">
             Sponsored
@@ -167,7 +177,7 @@ export default function AdBanner({ placement, className = '', slotId }: AdBanner
           <ins
             ref={insRef}
             className="adsbygoogle"
-            style={{ display: 'block' }}
+            style={{ display: 'block', width: '100%' }}
             data-ad-client={adsenseClientId}
             data-ad-slot={resolvedSlotId}
             data-ad-format="rectangle,horizontal"

@@ -506,56 +506,87 @@ export async function videoToGifClient(
   const gifWidth = 400;
   const gifHeight = Math.max(120, Math.round((meta.height / meta.width) * gifWidth));
 
-  onProgress?.(30);
-  const gifshot = (await import('gifshot')).default;
+  let gifshotCleanup = false;
+  let gifshotTimer: ReturnType<typeof setTimeout> | null = null;
 
-  return new Promise((resolve, reject) => {
-    gifshot.createGIF(
-      {
-        video: [videoUrl],
-        numFrames: 12,
-        interval: 0.25,
-        gifWidth,
-        gifHeight,
-        progressCallback: (captureProgress: number) => {
-          onProgress?.(30 + Math.round(captureProgress * 65));
-        },
-      },
-      (obj: any) => {
-        URL.revokeObjectURL(videoUrl);
-        if (obj.error) {
-          reject(new Error(obj.errorMsg || 'Failed to generate GIF from video.'));
-          return;
-        }
-
-        try {
-          const base64Data = obj.image.split(',')[1];
-          const byteCharacters = atob(base64Data);
-          const byteNumbers = new Array(byteCharacters.length);
-          for (let i = 0; i < byteCharacters.length; i++) {
-            byteNumbers[i] = byteCharacters.charCodeAt(i);
-          }
-          const byteArray = new Uint8Array(byteNumbers);
-          const gifBlob = new Blob([byteArray], { type: 'image/gif' });
-
-          onProgress?.(100);
-          resolve({
-            blob: gifBlob,
-            downloadUrl: URL.createObjectURL(gifBlob),
-            originalSize: file.size,
-            compressedSize: gifBlob.size,
-            reductionPercent: Math.max(
-              0,
-              Math.round(((file.size - gifBlob.size) / file.size) * 100)
-            ),
-            outputExtension: 'gif',
-          });
-        } catch (e) {
-          reject(e);
-        }
+  const cleanupVideoUrl = () => {
+    if (!gifshotCleanup) {
+      gifshotCleanup = true;
+      URL.revokeObjectURL(videoUrl);
+      if (gifshotTimer) {
+        clearTimeout(gifshotTimer);
+        gifshotTimer = null;
       }
-    );
-  });
+    }
+  };
+
+  try {
+    const gifshot = (await import('gifshot')).default;
+
+    return await new Promise<ProcessResult>((resolve, reject) => {
+      let callbackFired = false;
+
+      // Safety timeout: if gifshot callback never fires within 60s, clean up and reject
+      gifshotTimer = setTimeout(() => {
+        if (!callbackFired) {
+          cleanupVideoUrl();
+          reject(new Error('GIF generation timed out. Please try a smaller video clip.'));
+        }
+      }, 60000);
+
+      gifshot.createGIF(
+        {
+          video: [videoUrl],
+          numFrames: 12,
+          interval: 0.25,
+          gifWidth,
+          gifHeight,
+          progressCallback: (captureProgress: number) => {
+            onProgress?.(30 + Math.round(captureProgress * 65));
+          },
+        },
+        (obj: any) => {
+          callbackFired = true;
+          cleanupVideoUrl();
+
+          if (obj.error) {
+            reject(new Error(obj.errorMsg || 'Failed to generate GIF from video.'));
+            return;
+          }
+
+          try {
+            const base64Data = obj.image.split(',')[1];
+            const byteCharacters = atob(base64Data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const gifBlob = new Blob([byteArray], { type: 'image/gif' });
+
+            onProgress?.(100);
+            resolve({
+              blob: gifBlob,
+              downloadUrl: URL.createObjectURL(gifBlob),
+              originalSize: file.size,
+              compressedSize: gifBlob.size,
+              reductionPercent: Math.max(
+                0,
+                Math.round(((file.size - gifBlob.size) / file.size) * 100)
+              ),
+              outputExtension: 'gif',
+            });
+          } catch (e) {
+            reject(e);
+          }
+        }
+      );
+    });
+  } catch (syncErr) {
+    // Handle synchronous errors from gifshot.createGIF() (e.g., initialization failures)
+    cleanupVideoUrl();
+    throw syncErr;
+  }
 }
 
 /**

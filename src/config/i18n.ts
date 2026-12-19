@@ -143,7 +143,7 @@ export function getLocalizedToolMeta(tool: ToolConfig, lang: SupportedLang): Loc
     if (GU_OVERRIDES[tool.slug]) return GU_OVERRIDES[tool.slug];
     return {
       title: `${tool.title} (ફ્રી ઓનલાઇન)`,
-      metaTitle: `${tool.title} ઓનલાઇન ફ્રી | iLoveTools`,
+      metaTitle: `${tool.title} ઓનલાઇન ફ્રી`,
       metaDescription: `${tool.title} — 100% ફ્રી, ઝડપી અને પ્રાઇવેટ ઓનલાઇન ટૂલ. ફાઇલ અપલોડ કર્યા વગર સીધું બ્રાઉઝરમાં વાપરો.`,
     };
   }

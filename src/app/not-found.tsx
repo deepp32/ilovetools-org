@@ -11,28 +11,28 @@ export default function NotFound() {
       desc: 'Compress MP4, WebM, and MOV videos locally with zero uploads.',
       slug: 'compress-video',
       icon: Video,
-      color: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800',
+      color: 'text-neutral-900 bg-neutral-50 dark:bg-neutral-950/40 border-neutral-200 dark:border-neutral-800',
     },
     {
       title: 'Merge PDF',
       desc: 'Combine multiple PDF documents into one unified file instantly.',
       slug: 'merge-pdf',
       icon: FileText,
-      color: 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800',
+      color: 'text-neutral-900 bg-neutral-50 dark:bg-neutral-950/40 border-neutral-200 dark:border-neutral-800',
     },
     {
       title: 'Image to PDF',
       desc: 'Convert JPG, PNG, and WebP images to professional PDF documents.',
       slug: 'image-to-pdf',
       icon: FileText,
-      color: 'text-blue-600 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800',
+      color: 'text-neutral-900 bg-neutral-50 dark:bg-neutral-950/40 border-neutral-200 dark:border-neutral-800',
     },
     {
       title: 'Compress Image',
       desc: 'Reduce image file size by up to 80% without visible quality loss.',
       slug: 'compress-image',
       icon: ImageIcon,
-      color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800',
+      color: 'text-neutral-900 bg-neutral-50 dark:bg-neutral-950/40 border-neutral-200 dark:border-neutral-800',
     },
   ];
 
@@ -42,7 +42,7 @@ export default function NotFound() {
 
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-16 max-w-3xl mx-auto text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold uppercase tracking-wider mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-50 dark:bg-neutral-950/50 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 text-xs font-semibold uppercase tracking-wider mb-6">
           <span>Error 404</span>
           <span>•</span>
           <span>Tool Not Found</span>
@@ -88,10 +88,10 @@ export default function NotFound() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold text-sm text-neutral-900 dark:text-neutral-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                      <div className="font-semibold text-sm text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-900 dark:group-hover:text-neutral-900 transition-colors">
                         {t.title}
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-rose-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
+                      <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
                     </div>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 line-clamp-2 leading-relaxed">
                       {t.desc}

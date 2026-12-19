@@ -37,7 +37,7 @@ export default function BlogIndexPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="block p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-rose-300 dark:hover:border-rose-700 transition-all shadow-sm hover:shadow-md"
+              className="block p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white transition-all shadow-sm hover:shadow-md"
             >
               <h2 className="text-xl font-bold mb-2">{post.title}</h2>
               <p className="text-neutral-600 dark:text-neutral-400 mb-4">{post.description}</p>
