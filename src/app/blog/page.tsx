@@ -7,31 +7,44 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: 'Blog — iLoveTools Growth Guides & SEO Tips',
-  description: 'Explore growth guides, SEO tips, and tutorials for iLoveTools.',
+  title: 'Guides & Blog — iLoveTools File Conversion, PDF & Privacy Tips',
+  description: 'Step-by-step tutorials, file optimization guides, and privacy-first workflows for PDFs, images, videos, and documents on iLoveTools.',
+  alternates: {
+    canonical: '/blog',
+  },
 };
 
 export default function BlogIndexPage() {
   const dir = path.join(process.cwd(), 'content/blog');
   const files = fs.readdirSync(dir);
 
-  const posts = files.map((file) => {
-    const filePath = path.join(dir, file);
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const { data } = matter(content);
-    return {
-      slug: file.replace(/\.mdx?$/, ''),
-      title: data.title,
-      description: data.description,
-      date: data.date,
-    };
-  });
+  const posts = files
+    .filter((file) => file.endsWith('.md') || file.endsWith('.mdx'))
+    .map((file) => {
+      const filePath = path.join(dir, file);
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const { data } = matter(content);
+      return {
+        slug: file.replace(/\.mdx?$/, ''),
+        title: data.title,
+        description: data.description,
+        date: data.date,
+      };
+    })
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-[#0a0a0b] text-neutral-900 dark:text-neutral-100 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#f5f5fa] dark:bg-[#0c0c0e] text-neutral-900 dark:text-neutral-100 font-sans">
       <Header />
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-16">
-        <h1 className="text-4xl font-extrabold tracking-tight mb-8">Blog</h1>
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-12 sm:py-16">
+        <div className="mb-10">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">
+            Guides &amp; Tutorials
+          </h1>
+          <p className="text-neutral-600 dark:text-neutral-400 text-base max-w-2xl">
+            Practical, step-by-step guides for compressing PDFs, resizing exam photos, converting Apple HEIC images, and keeping sensitive files 100% private in your browser.
+          </p>
+        </div>
         <div className="grid gap-6">
           {posts.map((post) => (
             <Link

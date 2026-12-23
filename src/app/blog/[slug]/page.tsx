@@ -68,6 +68,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
       <Header />
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-12">
+        <div className="mb-6">
+          <Link href="/blog" className="text-sm font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors">
+            ← Back to Guides &amp; Blog
+          </Link>
+        </div>
         <article className="prose dark:prose-invert max-w-none">
           <div className="mb-8">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
@@ -84,8 +89,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           {data.toolSlug && (
             <div className="sticky top-20 z-10 my-8 p-6 rounded-2xl bg-black shadow-lg flex items-center justify-between gap-4">
               <div className="text-white">
-                <h3 className="text-lg font-bold">Ready to compress your file?</h3>
-                <p className="text-neutral-100 text-sm hidden sm:block">Secure, private, 100% free tool.</p>
+                <h3 className="text-lg font-bold">Ready to try this tool in your browser?</h3>
+                <p className="text-neutral-300 text-sm hidden sm:block">100% private, zero uploads, completely free.</p>
               </div>
               <Link
                 href={`/${data.toolSlug}`}

@@ -115,7 +115,7 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
   const [status, setStatus] = useState<'idle' | 'processing' | 'completed' | 'error'>('idle');
   const [progress, setProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Quality settings for image compressor
   const [compressionQuality, setCompressionQuality] = useState<number>(0.7);
@@ -3238,6 +3238,36 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   </div>
                 ))}
               </div>
+
+              {/* Practical Guide & Technical Specifications */}
+              <div className="mt-8 p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 space-y-4">
+                <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
+                  Technical Specifications &amp; Best Practices for {tool.title}
+                </h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  {tool.title} processes {tool.acceptedFileTypes ? `supported inputs (${tool.acceptedFileTypes.replace(/,/g, ', ')})` : 'your input directly'} inside an isolated client-side runtime and outputs clean{' '}
+                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800">
+                    .{tool.outputExtension}
+                  </span>{' '}
+                  files without sending data over external networks. Because computation happens on your CPU and RAM, large files complete without upload bottlenecks or server queues.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-neutral-600 dark:text-neutral-400">
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Execution Mode</div>
+                    <div>100% Local Browser Sandbox (Zero Cloud Upload)</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Output Format</div>
+                    <div className="uppercase font-medium">.{tool.outputExtension} Standard</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Need Step-by-Step Help?</div>
+                    <Link href="/blog" className="text-[#E5322D] hover:underline font-medium">
+                      Read our Guides &amp; Tutorials →
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
@@ -3280,6 +3310,36 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     </div>
                   </Link>
                 ))}
+              </div>
+
+              {/* Practical Guide & Technical Specifications */}
+              <div className="mt-8 p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 space-y-4">
+                <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
+                  Technical Specifications &amp; Best Practices for {tool.title}
+                </h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  {tool.title} processes {tool.acceptedFileTypes ? `supported inputs (${tool.acceptedFileTypes.replace(/,/g, ', ')})` : 'your input directly'} inside an isolated client-side runtime and outputs clean{' '}
+                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800">
+                    .{tool.outputExtension}
+                  </span>{' '}
+                  files without sending data over external networks. Because computation happens on your CPU and RAM, large files complete without upload bottlenecks or server queues.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-neutral-600 dark:text-neutral-400">
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Execution Mode</div>
+                    <div>100% Local Browser Sandbox (Zero Cloud Upload)</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Output Format</div>
+                    <div className="uppercase font-medium">.{tool.outputExtension} Standard</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Need Step-by-Step Help?</div>
+                    <Link href="/blog" className="text-[#E5322D] hover:underline font-medium">
+                      Read our Guides &amp; Tutorials →
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           )}
