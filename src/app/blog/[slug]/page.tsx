@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   const { data } = matter(fileContent);
 
   return {
-    title: `${data.title} — iLoveTools Guides`,
+    title: `${data.title} — Guides`,
     description: data.description,
     openGraph: {
       title: data.title,

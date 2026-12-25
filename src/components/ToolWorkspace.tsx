@@ -3326,50 +3326,6 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   </Link>
                 ))}
               </div>
-
-              {/* Practical Guide & Technical Specifications */}
-              <div className="mt-8 p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 space-y-4">
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                  Technical Specifications &amp; Best Practices for {tool.title}
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  {tool.title} processes {tool.acceptedFileTypes ? `supported inputs (${tool.acceptedFileTypes.replace(/,/g, ', ')})` : 'your input directly'} inside an isolated client-side runtime and outputs clean{' '}
-                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800">
-                    .{tool.outputExtension}
-                  </span>{' '}
-                  files without sending data over external networks. Because computation happens on your CPU and RAM, large files complete without upload bottlenecks or server queues.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-neutral-600 dark:text-neutral-400">
-                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
-                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Execution Mode</div>
-                    <div>100% Local Browser Sandbox (Zero Cloud Upload)</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
-                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Output Format</div>
-                    <div className="uppercase font-medium">.{tool.outputExtension} Standard</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
-                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Topic Hub &amp; Guides</div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1">
-                      <Link
-                        href={`/${getClusterForTool(tool.slug).slug}`}
-                        className="text-[#E5322D] hover:underline font-medium"
-                      >
-                        All {getClusterForTool(tool.slug).name} →
-                      </Link>
-                      {getBlogSlugsForTool(tool.slug).slice(0, 1).map((blogSlug) => (
-                        <Link
-                          key={blogSlug}
-                          href={`/blog/${blogSlug}`}
-                          className="text-neutral-700 dark:text-neutral-300 hover:text-[#E5322D] hover:underline font-medium"
-                        >
-                          Step-by-Step Guide →
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           )}
         </div>

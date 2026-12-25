@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import BlogCatalogClient, { BlogPostSummary } from '@/components/BlogCatalogClient';
 
 export const metadata = {
-  title: 'Guides & Tutorials — Simple File Fixes, PDF Tips & Privacy | iLoveTools',
+  title: 'Guides & Tutorials — Simple File Fixes, PDF Tips & Privacy',
   description:
     'Plain-English guides to compressing PDFs for visas, resizing 50KB exam photos, converting iPhone HEIC images, shrinking Discord videos, and keeping files private.',
   alternates: {
