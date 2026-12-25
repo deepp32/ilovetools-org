@@ -3085,7 +3085,6 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                   </>
                 ) : (
                   <>
-                    <Zap className="w-4 h-4" />
                     {tool.id === 'merge-pdf'
                       ? selectedFiles.length >= 2
                         ? `Merge ${selectedFiles.length} PDFs into One`

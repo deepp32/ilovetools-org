@@ -7,82 +7,21 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AdBanner from '@/components/AdBanner';
 import { STARTER_TOOLS, CATEGORIES } from '@/config/tools';
+import { TOPIC_CLUSTERS } from '@/config/clusters';
 import {
-  Sheet,
-  Presentation,
-  FileText,
-  Minimize2,
-  Image as ImageIcon,
-  Video,
-  Crop,
-  Scissors,
-  Layers,
-  FileImage,
-  RotateCw,
-  Film,
-  VolumeX,
-  Stamp,
-  QrCode,
-  Key,
-  AlignLeft,
-  Type,
+  TOOL_ICON_MAP,
+  PORTAL_SLUGS,
+  getToolIconTheme,
+  getClusterIconTheme,
+} from '@/config/toolIcons';
+import {
   Search,
   Grid2X2,
   Grid3X3,
   List,
-  Maximize,
-  FileArchive,
-  Music,
-  Hash,
-} from 'lucide-react';
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  Sheet,
-  Presentation,
+  ArrowRight,
   FileText,
-  Minimize2,
-  Image: ImageIcon,
-  Video,
-  Crop,
-  Scissors,
-  Layers,
-  FileImage,
-  RotateCw,
-  Film,
-  VolumeX,
-  Stamp,
-  QrCode,
-  Key,
-  AlignLeft,
-  Type,
-  Maximize,
-  FileArchive,
-  Music,
-  Hash,
-};
-
-const PORTAL_SLUGS = new Set([
-  'compress-pdf-to-100kb',
-  'compress-pdf-to-200kb',
-  'resize-signature-to-20kb',
-  'compress-image-to-50kb',
-  'compress-image-to-100kb',
-]);
-
-function getToolIconTheme(slug: string, category: string): string {
-  if (slug === 'pdf-to-excel') return 'bg-emerald-600 text-white';
-  if (slug === 'pdf-to-word' || slug === 'word-to-pdf') return 'bg-blue-600 text-white';
-  if (slug === 'pdf-to-powerpoint') return 'bg-orange-500 text-white';
-  if (slug === 'pdf-to-jpg' || slug === 'image-to-pdf' || slug === 'png-to-jpg' || slug === 'jpg-to-png') {
-    return 'bg-amber-500 text-white';
-  }
-  if (category === 'compress') return 'bg-emerald-600 text-white';
-  if (category === 'pdf') return 'bg-rose-600 text-white';
-  if (category === 'edit') return 'bg-blue-600 text-white';
-  if (category === 'media') return 'bg-orange-500 text-white';
-  if (category === 'convert') return 'bg-violet-600 text-white';
-  return 'bg-neutral-800 text-white dark:bg-neutral-700';
-}
+} from 'lucide-react';
 
 function SearchParamsWatcher({ onSelect }: { onSelect: (cat: string) => void }) {
   const searchParams = useSearchParams();
@@ -265,7 +204,7 @@ function HomeContent() {
           {/* 5-Column High-Density Color-Coded Tool Grid */}
           <div className={gridClass}>
             {filteredTools.map((tool) => {
-              const IconComponent = ICON_MAP[tool.icon] || FileText;
+              const IconComponent = TOOL_ICON_MAP[tool.icon] || FileText;
               const badgeColor = getToolIconTheme(tool.slug, tool.category);
               const isPortal = PORTAL_SLUGS.has(tool.slug);
               return (
@@ -317,6 +256,61 @@ function HomeContent() {
               </p>
             </div>
           )}
+        </section>
+
+        {/* Topic Cluster Hubs Section */}
+        <section className="mt-12 pt-10 border-t border-neutral-200/80 dark:border-neutral-800">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Explore by Tool Hub
+              </h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                Browse curated tool collections, format cheat sheets, and step-by-step guides by workflow.
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              Guides &amp; Tutorials
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TOPIC_CLUSTERS.map((cluster) => {
+              const { Icon, badgeColor } = getClusterIconTheme(cluster.slug);
+              return (
+                <Link
+                  key={cluster.slug}
+                  href={`/${cluster.slug}`}
+                  className="group p-5 rounded-xl bg-white dark:bg-[#141418] border border-neutral-200/90 dark:border-neutral-800 hover:border-rose-300 dark:hover:border-rose-500/50 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-md flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3.5">
+                      <div className={`w-10 h-10 rounded-lg ${badgeColor} flex items-center justify-center shrink-0`}>
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                      </div>
+                      <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300">
+                        {cluster.toolSlugs.length} TOOLS
+                      </span>
+                    </div>
+                    <h3 className="font-semibold text-[15px] text-neutral-900 dark:text-neutral-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors mb-1.5">
+                      {cluster.name}
+                    </h3>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+                      {cluster.heroSummary}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-neutral-700 dark:text-neutral-300 group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                    <span>Open {cluster.name} Hub</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </section>
 
         {/* Below-the-Fold Comparison & FAQ */}
