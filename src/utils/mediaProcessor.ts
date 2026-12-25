@@ -726,16 +726,17 @@ export async function compressImageClient(
                 }
               }
 
+              const finalBlob = blob.size < file.size ? blob : file;
               const reductionPercent = Math.max(
                 0,
-                Math.round(((file.size - blob.size) / file.size) * 100)
+                Math.round(((file.size - finalBlob.size) / file.size) * 100)
               );
 
               resolve({
-                blob,
-                downloadUrl: URL.createObjectURL(blob),
+                blob: finalBlob,
+                downloadUrl: URL.createObjectURL(finalBlob),
                 originalSize: file.size,
-                compressedSize: blob.size,
+                compressedSize: finalBlob.size,
                 reductionPercent,
                 width,
                 height,
@@ -756,16 +757,17 @@ export async function compressImageClient(
                 return;
               }
 
+              const finalBlob = blob.size < file.size ? blob : file;
               const reductionPercent = Math.max(
                 0,
-                Math.round(((file.size - blob.size) / file.size) * 100)
+                Math.round(((file.size - finalBlob.size) / file.size) * 100)
               );
 
               resolve({
-                blob,
-                downloadUrl: URL.createObjectURL(blob),
+                blob: finalBlob,
+                downloadUrl: URL.createObjectURL(finalBlob),
                 originalSize: file.size,
-                compressedSize: blob.size,
+                compressedSize: finalBlob.size,
                 reductionPercent,
                 width,
                 height,
@@ -1846,54 +1848,103 @@ export async function extractAudioClient(file: File): Promise<ProcessResult> {
     const numChannels = Math.min(2, audioBuffer.numberOfChannels);
     const sampleRate = audioBuffer.sampleRate;
     const length = audioBuffer.length;
-    const bytesPerSample = 2;
-    const dataSize = length * numChannels * bytesPerSample;
-    const wavBuffer = new ArrayBuffer(44 + dataSize);
-    const view = new DataView(wavBuffer);
 
-    const writeStr = (offset: number, str: string) => {
-      for (let i = 0; i < str.length; i++) {
-        view.setUint8(offset + i, str.charCodeAt(i));
+    const floatToInt16 = (input: Float32Array) => {
+      const out = new Int16Array(input.length);
+      for (let i = 0; i < input.length; i++) {
+        const s = Math.max(-1, Math.min(1, input[i]));
+        out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
       }
+      return out;
     };
 
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + dataSize, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true); // PCM chunk size
-    view.setUint16(20, 1, true); // PCM format
-    view.setUint16(22, numChannels, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
-    view.setUint16(32, numChannels * bytesPerSample, true);
-    view.setUint16(34, 16, true); // 16-bit
-    writeStr(36, 'data');
-    view.setUint32(40, dataSize, true);
+    try {
+      const { Mp3Encoder } = await import('@breezystack/lamejs');
+      const encoder = new Mp3Encoder(numChannels, sampleRate, 192);
+      const left = floatToInt16(audioBuffer.getChannelData(0));
+      const right = numChannels > 1 ? floatToInt16(audioBuffer.getChannelData(1)) : left;
+      const chunkSize = 1152;
+      const mp3Chunks: BlobPart[] = [];
 
-    let offset = 44;
-    for (let i = 0; i < length; i++) {
-      for (let ch = 0; ch < numChannels; ch++) {
-        const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
-        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-        offset += 2;
+      for (let i = 0; i < length; i += chunkSize) {
+        const leftChunk = left.subarray(i, i + chunkSize);
+        const mp3buf =
+          numChannels > 1
+            ? encoder.encodeBuffer(leftChunk, right.subarray(i, i + chunkSize))
+            : encoder.encodeBuffer(leftChunk);
+        if (mp3buf.length > 0) {
+          mp3Chunks.push(new Uint8Array(mp3buf));
+        }
       }
+      const flushBuf = encoder.flush();
+      if (flushBuf.length > 0) {
+        mp3Chunks.push(new Uint8Array(flushBuf));
+      }
+
+      const mp3Blob = new Blob(mp3Chunks, { type: 'audio/mpeg' });
+      const reductionPercent = Math.max(
+        0,
+        Math.round(((file.size - mp3Blob.size) / (file.size || 1)) * 100)
+      );
+
+      return {
+        blob: mp3Blob,
+        downloadUrl: URL.createObjectURL(mp3Blob),
+        originalSize: file.size,
+        compressedSize: mp3Blob.size,
+        reductionPercent,
+        outputExtension: 'mp3',
+      };
+    } catch {
+      const bytesPerSample = 2;
+      const dataSize = length * numChannels * bytesPerSample;
+      const wavBuffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(wavBuffer);
+
+      const writeStr = (offset: number, str: string) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+      view.setUint16(32, numChannels * bytesPerSample, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < length; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
+          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+          offset += 2;
+        }
+      }
+
+      const audioBlob = new Blob([wavBuffer], { type: 'audio/wav' });
+      const reductionPercent = Math.max(
+        0,
+        Math.round(((file.size - audioBlob.size) / (file.size || 1)) * 100)
+      );
+
+      return {
+        blob: audioBlob,
+        downloadUrl: URL.createObjectURL(audioBlob),
+        originalSize: file.size,
+        compressedSize: audioBlob.size,
+        reductionPercent,
+        outputExtension: 'wav',
+      };
     }
-
-    const audioBlob = new Blob([wavBuffer], { type: 'audio/wav' });
-    const reductionPercent = Math.max(
-      0,
-      Math.round(((file.size - audioBlob.size) / (file.size || 1)) * 100)
-    );
-
-    return {
-      blob: audioBlob,
-      downloadUrl: URL.createObjectURL(audioBlob),
-      originalSize: file.size,
-      compressedSize: audioBlob.size,
-      reductionPercent,
-      outputExtension: 'wav',
-    };
   } catch {
     throw new Error(
       'Unable to extract audio. Please ensure the file is a valid video containing an audio track.'

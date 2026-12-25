@@ -692,7 +692,7 @@ export const STARTER_TOOLS: ToolConfig[] = [
     acceptedMimeTypes: ['video/mp4', 'video/webm'],
     maxFileSizeMB: 5000,
     actionButtonText: 'Crop & Resize Video',
-    outputExtension: 'mp4',
+    outputExtension: 'webm',
     isVideo: true,
     hasPixelEditor: true,
     steps: [
