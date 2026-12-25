@@ -1350,10 +1350,14 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 }`}
               >
                 {isDownloadingGoogleDoc ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                    Converting &amp; Downloading {googleDocFormat.toUpperCase()}...
-                  </>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1" aria-hidden="true">
+                      <span className="w-1.5 h-1.5 rounded-full bg-current ilovetools-dot ilovetools-dot-1" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-current ilovetools-dot ilovetools-dot-2" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-current ilovetools-dot ilovetools-dot-3" />
+                    </span>
+                    <span>Converting &amp; Downloading {googleDocFormat.toUpperCase()}...</span>
+                  </span>
                 ) : (
                   <>
                     <Download className="w-4 h-4" />
@@ -2894,10 +2898,12 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 {status === 'processing' && (
                   <div className="w-full max-w-md my-4">
                     <div className="flex justify-between items-center text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
-                      <span className="flex items-center gap-1.5">
-                        {tool.id === 'compress-video' && (
-                          <span className="w-2 h-2 rounded-full bg-neutral-900 animate-ping inline-block" />
-                        )}
+                      <span className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1" aria-hidden="true">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#E5322D] ilovetools-dot ilovetools-dot-1" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#E5322D] ilovetools-dot ilovetools-dot-2" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#E5322D] ilovetools-dot ilovetools-dot-3" />
+                        </span>
                         {tool.id === 'mute-video'
                           ? 'Muting video & generating silent clip...'
                           : tool.id === 'compress-video'
@@ -2908,11 +2914,11 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     </div>
                     <div className="w-full h-2.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden relative">
                       <div
-                        className={`h-full rounded-full transition-all duration-150 ease-out relative overflow-hidden ${
-                          tool.id === 'compress-video' ? 'bg-neutral-900' : 'bg-neutral-900 dark:bg-white'
-                        }`}
-                        style={{ width: `${Math.max(2, progress)}%` }}
-                      />
+                        className="h-full rounded-full transition-all duration-150 ease-out relative overflow-hidden bg-[#E5322D]"
+                        style={{ width: `${Math.max(4, progress)}%` }}
+                      >
+                        <div className="absolute inset-0 w-1/2 bg-white/35 rounded-full ilovetools-breathe-bar" />
+                      </div>
                     </div>
 
                     {/* Real-time Video Transcode Timer & ETA Info */}
@@ -3079,10 +3085,14 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                 className="w-full max-w-md h-12 rounded-xl bg-neutral-900 hover:bg-neutral-700 disabled:opacity-40 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
               >
                 {status === 'processing' ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    Processing...
-                  </>
+                  <span className="inline-flex items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1" aria-hidden="true">
+                      <span className="w-2 h-2 rounded-full bg-white ilovetools-dot ilovetools-dot-1" />
+                      <span className="w-2 h-2 rounded-full bg-white ilovetools-dot ilovetools-dot-2" />
+                      <span className="w-2 h-2 rounded-full bg-white ilovetools-dot ilovetools-dot-3" />
+                    </span>
+                    <span>Processing locally...</span>
+                  </span>
                 ) : (
                   <>
                     {tool.id === 'merge-pdf'

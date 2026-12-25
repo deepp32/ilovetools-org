@@ -23,3 +23,46 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
+
+@keyframes ilovetoolsDotJump {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(0.72);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes ilovetoolsBreatheBar {
+  0% {
+    transform: translateX(-100%) scaleX(0.45);
+  }
+  50% {
+    transform: translateX(45%) scaleX(0.85);
+  }
+  100% {
+    transform: translateX(180%) scaleX(0.45);
+  }
+}
+
+.ilovetools-dot {
+  animation: ilovetoolsDotJump 1.15s infinite ease-in-out;
+  will-change: transform, opacity;
+}
+.ilovetools-dot-1 { animation-delay: 0s; }
+.ilovetools-dot-2 { animation-delay: 0.16s; }
+.ilovetools-dot-3 { animation-delay: 0.32s; }
+
+.ilovetools-breathe-bar {
+  animation: ilovetoolsBreatheBar 1.35s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilovetools-dot,
+  .ilovetools-breathe-bar {
+    animation: none;
+  }
+}
