@@ -92,6 +92,7 @@ const structuredSchema = {
   '@graph': [
     {
       '@type': 'Organization',
+      '@id': 'https://www.ilovetools.org/#organization',
       name: 'iLoveTools',
       url: 'https://www.ilovetools.org',
       logo: 'https://www.ilovetools.org/logo.png',
@@ -103,8 +104,12 @@ const structuredSchema = {
     },
     {
       '@type': 'WebSite',
+      '@id': 'https://www.ilovetools.org/#website',
       name: 'iLoveTools',
       url: 'https://www.ilovetools.org',
+      publisher: {
+        '@id': 'https://www.ilovetools.org/#organization',
+      },
       description: '100% Private, Free In-Browser Online File Converters and Utilities',
       potentialAction: {
         '@type': 'SearchAction',

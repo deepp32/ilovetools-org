@@ -1,9 +1,58 @@
-google.com, pub-1992103509447219, DIRECT, f08c47fec0942fa0
+# iLoveTools
 
-# iLoveTools — 5 Newest Tools
-1. resize-signature-to-20kb: Resize and compress signature image to 20KB for SSC, UPSC, PAN card, and passport forms.
-2. compress-pdf-to-100kb: Compress PDF to 100KB or under online for free. Ideal for government job portals, visa applications, and exam forms.
-3. compress-pdf-to-200kb: Compress PDF to 200KB, 100KB, or custom KB size online for free to meet strict upload limits.
-4. pdf-to-zip: Convert PDF to ZIP file free online. Split and package all pages of any PDF document into an organized .zip archive.
-5. resize-pdf-to-a4: Resize PDF pages to standard A4 paper size online for free. Scale US Letter, legal, or custom PDF documents to fit A4 sheets without cropping text.
-6. add-page-numbers-to-pdf: Stamp clean sequential page numbers onto PDF documents with custom placement, font size, and cover page skipping.
+> iLoveTools (https://www.ilovetools.org) is a free, privacy-first suite of 35 browser-based PDF, image, video, document, and productivity tools. All file processing executes 100% locally inside the user's browser via WebAssembly, WebCodecs, pdf-lib, and HTML5 Canvas with zero cloud uploads, zero watermarks, and zero signup required.
+
+## Topic Cluster Pillar Hubs
+- [PDF Tools Hub](https://www.ilovetools.org/pdf-tools): Merge, split, compress (100KB/200KB), resize to A4, rotate, watermark, page numbers, and PDF to ZIP.
+- [Image Tools Hub](https://www.ilovetools.org/image-tools): Compress images (50KB/100KB), resize signatures (20KB), crop photos, resize dimensions, and convert HEIC/PNG/JPG.
+- [Video Tools Hub](https://www.ilovetools.org/video-tools): Hardware-accelerated MP4 compressor, watermark-free video cropper, audio remover (mute video), Video to MP3, and Video to GIF.
+- [Document Converters Hub](https://www.ilovetools.org/document-converters): PDF to Excel (.xlsx), PDF to Word (.docx), PDF to PowerPoint (.pptx), Word to PDF, Google Docs to PDF, and productivity utilities.
+
+## PDF Utilities
+- [Image to PDF](https://www.ilovetools.org/image-to-pdf)
+- [Word to PDF](https://www.ilovetools.org/word-to-pdf)
+- [Google Docs to PDF](https://www.ilovetools.org/google-docs-to-pdf)
+- [Merge PDF](https://www.ilovetools.org/merge-pdf)
+- [Split PDF](https://www.ilovetools.org/split-pdf)
+- [Compress PDF](https://www.ilovetools.org/compress-pdf)
+- [Compress PDF to 200KB](https://www.ilovetools.org/compress-pdf-to-200kb)
+- [Compress PDF to 100KB](https://www.ilovetools.org/compress-pdf-to-100kb)
+- [Resize PDF to A4](https://www.ilovetools.org/resize-pdf-to-a4)
+- [Rotate PDF](https://www.ilovetools.org/rotate-pdf)
+- [Watermark PDF](https://www.ilovetools.org/watermark-pdf)
+- [Add Page Numbers to PDF](https://www.ilovetools.org/add-page-numbers-to-pdf)
+- [PDF to ZIP](https://www.ilovetools.org/pdf-to-zip)
+
+## Document & Format Converters
+- [PDF to Excel](https://www.ilovetools.org/pdf-to-excel)
+- [PDF to Word](https://www.ilovetools.org/pdf-to-word)
+- [PDF to PowerPoint](https://www.ilovetools.org/pdf-to-powerpoint)
+- [PDF to JPG](https://www.ilovetools.org/pdf-to-jpg)
+- [HEIC to JPG](https://www.ilovetools.org/heic-to-jpg)
+- [PNG to JPG](https://www.ilovetools.org/png-to-jpg)
+- [JPG to PNG](https://www.ilovetools.org/jpg-to-png)
+
+## Image & Photo Optimization
+- [Compress Image](https://www.ilovetools.org/compress-image)
+- [Compress Image to 50KB](https://www.ilovetools.org/compress-image-to-50kb)
+- [Compress Image to 100KB](https://www.ilovetools.org/compress-image-to-100kb)
+- [Resize Signature to 20KB](https://www.ilovetools.org/resize-signature-to-20kb)
+- [Crop Photo](https://www.ilovetools.org/crop-photo)
+- [Resize Image](https://www.ilovetools.org/resize-image)
+
+## Video & Audio Tools
+- [Compress Video](https://www.ilovetools.org/compress-video)
+- [Crop Video](https://www.ilovetools.org/crop-video)
+- [Mute Video](https://www.ilovetools.org/mute-video)
+- [Video to MP3](https://www.ilovetools.org/video-to-mp3)
+- [Video to GIF](https://www.ilovetools.org/video-to-gif)
+
+## Productivity Utilities
+- [QR Code Generator](https://www.ilovetools.org/qr-code-generator)
+- [Password Generator](https://www.ilovetools.org/password-generator)
+- [Word Counter](https://www.ilovetools.org/word-counter)
+- [Case Converter](https://www.ilovetools.org/case-converter)
+
+## Guides & Full Documentation
+- [Guides & Blog](https://www.ilovetools.org/blog)
+- [Full Technical Docs (llms-full.txt)](https://www.ilovetools.org/llms-full.txt)

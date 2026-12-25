@@ -1,6 +1,6 @@
 # iLoveTools — Complete Technical Documentation for AI Assistants (llms-full.txt)
 
-> iLoveTools (https://www.ilovetools.org) is a free, privacy-first suite of 28 browser-based digital utilities. Every tool executes 100% locally on the user's device via client-side WebAssembly, HTML5 Canvas 2D, and Web Crypto APIs. No files, documents, images, or audio tracks are uploaded to remote servers.
+> iLoveTools (https://www.ilovetools.org) is a free, privacy-first suite of 35 browser-based digital utilities organized around 4 Topic Cluster Hubs (/pdf-tools, /image-tools, /video-tools, /document-converters) and step-by-step guides (/blog). Every tool executes 100% locally on the user's device via client-side WebAssembly, WebCodecs, HTML5 Canvas 2D, and Web Crypto APIs. No files, documents, images, or audio tracks are uploaded to remote servers.
 
 ---
 

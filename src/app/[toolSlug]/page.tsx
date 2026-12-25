@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ToolWorkspace from '@/components/ToolWorkspace';
 import { STARTER_TOOLS, ToolConfig } from '@/config/tools';
+import { getClusterForTool } from '@/config/clusters';
 
 interface PageProps {
   params: Promise<{ toolSlug: string }>;
@@ -91,28 +92,32 @@ export default async function ToolPage({ params }: PageProps) {
     .map((slug) => STARTER_TOOLS.find((t) => t.slug === slug))
     .filter((t): t is ToolConfig => Boolean(t));
 
+  const cluster = getClusterForTool(tool.slug);
+
   // JSON-LD Schema for Google & AI Engines (GEO)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebApplication',
+        '@id': `${baseUrl}/${tool.slug}#app`,
         name: tool.title,
         url: `${baseUrl}/${tool.slug}`,
         description: tool.metaDescription,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All',
+        browserRequirements: 'Requires HTML5, WebAssembly, and JavaScript enabled',
+        featureList: tool.editorial?.features?.map((f) => f.title).join(', ') || tool.shortDesc,
+        isPartOf: {
+          '@id': `${baseUrl}/${cluster.slug}#collection`,
+        },
+        publisher: {
+          '@id': `${baseUrl}/#organization`,
+        },
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          ratingCount: '1240',
-          bestRating: '5',
-          worstRating: '1',
         },
       },
       {
@@ -127,8 +132,8 @@ export default async function ToolPage({ params }: PageProps) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: tool.category.toUpperCase(),
-            item: `${baseUrl}/#tools`,
+            name: cluster.name,
+            item: `${baseUrl}/${cluster.slug}`,
           },
           {
             '@type': 'ListItem',

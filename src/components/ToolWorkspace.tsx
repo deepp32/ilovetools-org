@@ -45,6 +45,7 @@ import {
 import dynamic from 'next/dynamic';
 import { createValidPdfDocument } from '@/utils/pdfGenerator';
 import { ToolConfig, STARTER_TOOLS } from '@/config/tools';
+import { getClusterForTool, getBlogSlugsForTool } from '@/config/clusters';
 import AdBanner from './AdBanner';
 
 const PixelEditorSection = dynamic(() => import('./PixelEditorSection'), {
@@ -3261,10 +3262,24 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     <div className="uppercase font-medium">.{tool.outputExtension} Standard</div>
                   </div>
                   <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
-                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Need Step-by-Step Help?</div>
-                    <Link href="/blog" className="text-[#E5322D] hover:underline font-medium">
-                      Read our Guides &amp; Tutorials →
-                    </Link>
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Topic Hub &amp; Guides</div>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      <Link
+                        href={`/${getClusterForTool(tool.slug).slug}`}
+                        className="text-[#E5322D] hover:underline font-medium"
+                      >
+                        All {getClusterForTool(tool.slug).name} →
+                      </Link>
+                      {getBlogSlugsForTool(tool.slug).slice(0, 1).map((blogSlug) => (
+                        <Link
+                          key={blogSlug}
+                          href={`/blog/${blogSlug}`}
+                          className="text-neutral-700 dark:text-neutral-300 hover:text-[#E5322D] hover:underline font-medium"
+                        >
+                          Step-by-Step Guide →
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3334,10 +3349,24 @@ export default function ToolWorkspace({ tool, relatedTools: propRelatedTools }: 
                     <div className="uppercase font-medium">.{tool.outputExtension} Standard</div>
                   </div>
                   <div className="p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-800">
-                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Need Step-by-Step Help?</div>
-                    <Link href="/blog" className="text-[#E5322D] hover:underline font-medium">
-                      Read our Guides &amp; Tutorials →
-                    </Link>
+                    <div className="font-semibold text-neutral-900 dark:text-white mb-1">Topic Hub &amp; Guides</div>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      <Link
+                        href={`/${getClusterForTool(tool.slug).slug}`}
+                        className="text-[#E5322D] hover:underline font-medium"
+                      >
+                        All {getClusterForTool(tool.slug).name} →
+                      </Link>
+                      {getBlogSlugsForTool(tool.slug).slice(0, 1).map((blogSlug) => (
+                        <Link
+                          key={blogSlug}
+                          href={`/blog/${blogSlug}`}
+                          className="text-neutral-700 dark:text-neutral-300 hover:text-[#E5322D] hover:underline font-medium"
+                        >
+                          Step-by-Step Guide →
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

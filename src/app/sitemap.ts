@@ -73,6 +73,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily' as const,
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/pdf-tools`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/image-tools`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/video-tools`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/document-converters`,
+      lastModified: recentUpdateDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
     ...toolUrls,
     {
       url: `${baseUrl}/about`,
