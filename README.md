@@ -7,7 +7,7 @@
 [![Privacy First](https://img.shields.io/badge/Zero_Server_Uploads-100%25_Client_Side-success?style=for-the-badge&logo=shield&logoColor=white)](https://www.ilovetools.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-> **[iLoveTools (https://www.ilovetools.org)](https://www.ilovetools.org)** is a fast, 100% private web utility suite with 28+ tools running locally inside your browser memory. **Zero server file uploads, no accounts, no subscriptions, and no daily task limits.**
+> **[iLoveTools (https://www.ilovetools.org)](https://www.ilovetools.org)** is a fast, 100% private web utility suite with **35 tools** running locally inside your browser memory. **Zero server file uploads, no accounts, no subscriptions, and no daily task limits.**
 
 ---
 
@@ -24,27 +24,39 @@ Most online file converters (Smallpdf, iLovePDF, CloudConvert) force you to uplo
 
 ---
 
-## 🧰 Available Tools Directory
+## 🧰 Topic Cluster Hubs & Tools Directory
 
-All tools are accessible online at **[ilovetools.org](https://www.ilovetools.org)**:
+Explore curated workflows at **[ilovetools.org](https://www.ilovetools.org)** or jump straight into our 4 Topic Hubs and **[Guides & Blog](https://www.ilovetools.org/blog)**:
+
+* **[PDF Tools Hub](https://www.ilovetools.org/pdf-tools)** — 13 browser PDF utilities & visa/portal guides
+* **[Image Tools Hub](https://www.ilovetools.org/image-tools)** — 9 image compressors, HEIC converters & KB resizers
+* **[Video Tools Hub](https://www.ilovetools.org/video-tools)** — 5 hardware-accelerated WebCodecs video & audio tools
+* **[Document Converters Hub](https://www.ilovetools.org/document-converters)** — 14 Office, spreadsheet, format & text tools
 
 ### 📄 PDF Utilities
 * **[Merge PDF](https://www.ilovetools.org/merge-pdf):** Combine multiple PDF documents into a single organized file.
 * **[Split PDF](https://www.ilovetools.org/split-pdf):** Extract specific page ranges or split documents cleanly.
-* **[Compress PDF](https://www.ilovetools.org/compress-pdf):** Losslessly shrink PDF file size using local flate stream optimization.
+* **[Compress PDF](https://www.ilovetools.org/compress-pdf):** Shrink PDF file size using local stream optimization.
+* **[Compress PDF to 200KB](https://www.ilovetools.org/compress-pdf-to-200kb):** Hit strict 200KB portal and visa upload caps.
+* **[Compress PDF to 100KB](https://www.ilovetools.org/compress-pdf-to-100kb):** Hit strict 100KB government and exam form limits.
+* **[Resize PDF to A4](https://www.ilovetools.org/resize-pdf-to-a4):** Standardize mixed page sizes to ISO A4 (210 × 297 mm).
 * **[Rotate PDF](https://www.ilovetools.org/rotate-pdf):** Permanently rotate individual or all pages (90°, 180°, 270°).
 * **[Watermark PDF](https://www.ilovetools.org/watermark-pdf):** Add custom text or stamp security watermarks.
 * **[Add Page Numbers](https://www.ilovetools.org/add-page-numbers-to-pdf):** Number PDF pages with customizable positioning.
-* **[Image to PDF](https://www.ilovetools.org/image-to-pdf):** Convert JPG, PNG, and WebP photos into printable A4 PDFs.
+* **[PDF to ZIP](https://www.ilovetools.org/pdf-to-zip):** Split and package PDF pages into a clean `.zip` archive.
+* **[Image to PDF](https://www.ilovetools.org/image-to-pdf):** Convert single or batch JPG, PNG, and WebP photos into printable A4 PDFs.
+* **[Word to PDF](https://www.ilovetools.org/word-to-pdf):** Convert `.docx` documents to PDF directly in your browser.
+* **[Google Docs to PDF](https://www.ilovetools.org/google-docs-to-pdf):** Export public Google Docs & Sheets directly to PDF/DOCX/TXT.
 * **[PDF to Excel](https://www.ilovetools.org/pdf-to-excel):** Extract tabular data into editable `.xlsx` spreadsheets.
 * **[PDF to Word](https://www.ilovetools.org/pdf-to-word):** Convert document pages into formatted `.docx` files.
 * **[PDF to PowerPoint](https://www.ilovetools.org/pdf-to-powerpoint):** Export presentation slides into `.pptx` decks.
 * **[PDF to JPG](https://www.ilovetools.org/pdf-to-jpg):** Render PDF pages into high-resolution image files.
 
 ### 🖼️ Image & Media Tools
-* **[Compress Image](https://www.ilovetools.org/compress-image):** Intelligently shrink JPG, PNG, and WebP files.
-* **[Compress Image to 50KB](https://www.ilovetools.org/compress-image-to-50kb):** Precise target compression for government and job portal uploads.
+* **[Compress Image](https://www.ilovetools.org/compress-image):** Intelligently shrink JPG, PNG, and WebP files without inflating small images.
+* **[Compress Image to 50KB](https://www.ilovetools.org/compress-image-to-50kb):** Precise target compression for passport, SSC, and UPSC uploads.
 * **[Compress Image to 100KB](https://www.ilovetools.org/compress-image-to-100kb):** Strict 100KB cap optimization with preserved visual clarity.
+* **[Resize Signature to 20KB](https://www.ilovetools.org/resize-signature-to-20kb):** Crisp handwritten signature resizing under 20KB for exam portals.
 * **[Resize Image](https://www.ilovetools.org/resize-image):** Exact dimension and percentage aspect-ratio scaling.
 * **[Crop Photo](https://www.ilovetools.org/crop-photo):** Interactive aspect-ratio cropping (1:1, 16:9, 4:3, circular).
 * **[PNG to JPG](https://www.ilovetools.org/png-to-jpg):** Convert transparent PNGs with custom background fills.
@@ -55,7 +67,7 @@ All tools are accessible online at **[ilovetools.org](https://www.ilovetools.org
 * **[Compress Video](https://www.ilovetools.org/compress-video):** Shrink MP4 and WebM videos for Discord (10MB) and email limits.
 * **[Crop Video](https://www.ilovetools.org/crop-video):** Crop video frames for 9:16 Shorts/Reels or 1:1 squares.
 * **[Mute Video](https://www.ilovetools.org/mute-video):** Strip noisy audio tracks completely client-side.
-* **[Video to MP3](https://www.ilovetools.org/video-to-mp3):** Extract high-quality audio streams without uploading footage.
+* **[Video to MP3](https://www.ilovetools.org/video-to-mp3):** Extract real `.mp3` audio streams in-browser without uploading footage.
 * **[Video to GIF](https://www.ilovetools.org/video-to-gif):** Generate animated loop GIFs from video clips.
 
 ### ⚡ Developer & Productivity Utilities
@@ -95,8 +107,8 @@ Clone the repository and run the local development server:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/ilovetools.git
-cd ilovetools
+git clone https://github.com/deepp32/ilovetools-org.git
+cd ilovetools-org
 
 # 2. Install dependencies
 npm install
