@@ -145,6 +145,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="preconnect" href="https://www.clarity.ms" />
         <meta name="google-adsense-account" content={adsenseClientId} />
+        <meta name="p:domain_verify" content="6ef1ee404606988ea28b20db0995f7fa" />
         {/* Third-party script error suppressor for QA / headless crash protection */}
         <script
           dangerouslySetInnerHTML={{
