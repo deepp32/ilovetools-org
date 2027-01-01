@@ -69,6 +69,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Homepage: 1 hr browser cache, 24 hr edge cache, 7 day stale-while-revalidate
+        source: "/",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
         // All tool pages & static routes: 1 hr browser cache, 24 hr edge cache, 7 day stale-while-revalidate
         source: "/:slug([a-zA-Z0-9_-]+)",
         headers: [
