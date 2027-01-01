@@ -78,6 +78,26 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Blog guides: 1 hr browser cache, 24 hr edge cache, 7 day stale-while-revalidate
+        source: "/blog/:slug*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // Keep API routes out of search indexes
+        source: "/api/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
     ];
   },
   async rewrites() {
